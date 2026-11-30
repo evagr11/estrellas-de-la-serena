@@ -168,10 +168,10 @@ def card(e, h="h3"):
 <div class="card-foot"><p class="price" style="margin:0">{e['price']} € <small>/ persona</small></p><a class="link" href="{e['slug']}" aria-label="Ver {e['name']}">Ver experiencia</a></div></div></article>"""
 
 FEATURES = f"""<section class="features bg-cream" aria-label="Por qué elegirnos"><div class="container">
-<div class="feature">{icon('grupo')}<div><h3 class="h4">Grupos reducidos</h3><p>Nunca más de 15 personas bajo el cielo.</p></div></div>
-<div class="feature">{icon('luna')}<div><h3 class="h4">Calendario lunar</h3><p>Sin salidas en luna llena.</p></div></div>
-<div class="feature">{icon('nube')}<div><h3 class="h4">¿Nubes? Otra fecha</h3><p>O te devolvemos el 100 %.</p></div></div>
-<div class="feature">{icon('idioma')}<div><h3 class="h4">Español e inglés</h3><p>Eliges el idioma al reservar.</p></div></div>
+<div class="feature">{icon('grupo')}<div><h2 class="h4">Grupos reducidos</h2><p>Nunca más de 15 personas bajo el cielo.</p></div></div>
+<div class="feature">{icon('luna')}<div><h2 class="h4">Calendario lunar</h2><p>Sin salidas en luna llena.</p></div></div>
+<div class="feature">{icon('nube')}<div><h2 class="h4">¿Nubes? Otra fecha</h2><p>O te devolvemos el 100 %.</p></div></div>
+<div class="feature">{icon('idioma')}<div><h2 class="h4">Español e inglés</h2><p>Eliges el idioma al reservar.</p></div></div>
 </div></section>"""
 
 CLOUDS = f"""<section class="section photo-band" aria-labelledby="nubes-t">{img('cielo', '', 1600, 900, '100vw', 'hero-img', widths=(640, 1024, 1600))}<div class="container">
