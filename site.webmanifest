@@ -1,0 +1,15 @@
+{
+ "name": "Estrellas de La Serena",
+ "short_name": "Estrellas",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#0f1630",
+ "theme_color": "#0f1630",
+ "icons": [
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
