@@ -60,7 +60,7 @@ def page(slug, title, desc, body, *, over=False, crumbs=None, schema=None, extra
     pre = f'<link rel="preload" as="image" imagesrcset="{preload}" imagesizes="100vw" fetchpriority="high">' if preload else ""
     nav = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == slug else ""}>{t}</a></li>' for h, t in NAV)
     header_cls = "header is-over" if over else "header"
-    js = "".join(f'<script src="assets/js/{s}" defer></script>' for s in tuple(scripts) + ("faq-data.js", "asistente.js"))
+    js = "".join(f'<script src="assets/js/{s}" defer></script>' for s in ("datos.js",) + tuple(x for x in scripts if x != "datos.js") + ("faq-data.js", "asistente.js"))
     return f"""<!DOCTYPE html>
 <html lang="{lang}" data-lang="{lang}">
 <head>
@@ -494,7 +494,7 @@ pages["panel.html"] = page("panel.html", "Panel de reservas · Estrellas de La S
 <p class="lead">Lo que ve Elena: reservas por noche, plazas libres y el botón para anular una noche por nubes. En este caso práctico lee las reservas guardadas en este navegador.</p>
 <p><button class="btn btn-dark" type="button" id="p-demo">Añadir 3 reservas de prueba</button> <button class="btn btn-outline" type="button" id="p-reset" style="color:var(--ink);border-color:var(--ink)">Borrar todo</button></p>
 <div class="table-wrap"><table><caption class="eyebrow" style="text-align:left">Próximas noches</caption><thead><tr><th scope="col">Noche</th><th scope="col">Experiencia</th><th scope="col">Personas</th><th scope="col">Plazas libres</th><th scope="col">Acción</th></tr></thead><tbody id="p-noches"></tbody></table></div>
-<div class="table-wrap" style="margin-top:40px"><table><caption class="eyebrow" style="text-align:left">Todas las reservas (sin nombre ni correo)</caption><thead><tr><th scope="col">Código</th><th scope="col">Noche</th><th scope="col">Experiencia</th><th scope="col">Personas</th><th scope="col">Idioma</th><th scope="col">Total</th><th scope="col">Estado</th></tr></thead><tbody id="p-todas"></tbody></table></div>
+<div class="table-wrap" style="margin-top:40px"><table><caption class="eyebrow" style="text-align:left">Todas las reservas (sin nombre ni correo)</caption><thead><tr><th scope="col">Código</th><th scope="col">Noche</th><th scope="col">Experiencia</th><th scope="col">Personas</th><th scope="col">Idioma</th><th scope="col">Total</th><th scope="col">Campaña</th><th scope="col">Estado</th></tr></thead><tbody id="p-todas"></tbody></table></div>
 <p id="p-msg" role="status"></p></div></section>""", scripts=("main.js", "datos.js", "panel.js"))
 pages["panel.html"] = pages["panel.html"].replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, nofollow">')
 

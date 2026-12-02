@@ -3,7 +3,7 @@
    En un negocio real esto sería una base de datos en un servidor con la misma estructura.
 
    Reserva = { codigo, experiencia: 'obs'|'ruta'|'cena', noche: 'AAAA-MM-DD', personas: 1..15,
-               idioma: 'es'|'en', total: €, estado: 'confirmada'|'anulada'|'anulada_nubes', creada, anulada? }
+               idioma: 'es'|'en', total: €, campana: 'jovenes'|'familias'|'mayores'|…|'directo', estado: 'confirmada'|'anulada'|'anulada_nubes', creada, anulada? }
    Reglas: una sola salida por noche (Elena guía todas) y 15 plazas por noche. */
 window.ESL = (function () {
   var KEY = 'esl-reservas', MAX = 15;
@@ -21,7 +21,10 @@ window.ESL = (function () {
     if (personas > i.libres) return { ok: false, motivo: 'llena', libres: i.libres };
     return { ok: true };
   }
-  function crear(r) { var db = load(); r.estado = 'confirmada'; r.creada = new Date().toISOString(); db.push(r); save(db); return r; }
+  // Campaña de origen: se guarda el utm_campaign del enlace por el que llegó (sin cookies, solo en esta pestaña)
+  try { var q = new URLSearchParams(location.search).get('utm_campaign'); if (q) sessionStorage.setItem('esl-campana', q.slice(0, 40)); } catch (e) {}
+  function campana() { try { return sessionStorage.getItem('esl-campana') || 'directo'; } catch (e) { return 'directo'; } }
+  function crear(r) { var db = load(); r.estado = 'confirmada'; r.campana = campana(); r.creada = new Date().toISOString(); db.push(r); save(db); return r; }
   function anular(codigo, estado) {
     var db = load(), c = String(codigo || '').trim().toUpperCase(), hit = null;
     db.forEach(function (r) { if (r.codigo === c && r.estado === 'confirmada') { r.estado = estado || 'anulada'; r.anulada = new Date().toISOString(); hit = r; } });
@@ -32,5 +35,5 @@ window.ESL = (function () {
     db.forEach(function (r) { if (r.noche === noche && r.estado === 'confirmada') { r.estado = 'anulada_nubes'; r.anulada = new Date().toISOString(); n++; } });
     save(db); return n;
   }
-  return { MAX: MAX, NOMBRES: NOMBRES, load: load, save: save, info: info, puede: puede, crear: crear, anular: anular, anularNoche: anularNoche };
+  return { campana: campana, MAX: MAX, NOMBRES: NOMBRES, load: load, save: save, info: info, puede: puede, crear: crear, anular: anular, anularNoche: anularNoche };
 })();
