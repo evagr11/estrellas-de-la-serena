@@ -117,7 +117,7 @@ def page(slug, title, desc, body, *, over=False, crumbs=None, schema=None, extra
   </div>
   <div class="bottom"><div class="container">
     <span>© <span id="year">2026</span> Estrellas de La Serena · Caso práctico de clase: negocio, datos de contacto y reservas ficticios · Fotografías: Unsplash</span>
-    <nav aria-label="Legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="panel.html" rel="nofollow">Panel (demo)</a></nav>
+    <nav aria-label="Legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="condiciones-de-reserva.html">Condiciones de reserva</a><a href="panel.html" rel="nofollow">Panel (demo)</a></nav>
   </div></div>
 </footer>
 {js}
@@ -365,7 +365,7 @@ pages["reservar.html"] = page("reservar.html",
 <label for="lng"><span class="es">Idioma de la salida</span><span class="en">Tour language</span></label><select id="lng"><option value="es">Español</option><option value="en">English</option></select>
 <label for="nom"><span class="es">Nombre</span><span class="en">Name</span></label><input id="nom" autocomplete="name">
 <label for="mail"><span class="es">Correo electrónico</span><span class="en">Email</span></label><input id="mail" type="email" autocomplete="email">
-<div class="check"><input type="checkbox" id="priv"><label for="priv" style="all:unset"><span class="es">He leído la <a href="privacidad.html">política de privacidad</a>. Usamos tu nombre y correo solo para esta reserva.</span><span class="en">I have read the <a href="privacidad.html">privacy policy</a>. We only use your name and email for this booking.</span></label></div>
+<div class="check"><input type="checkbox" id="priv"><label for="priv" style="all:unset"><span class="es">He leído la <a href="privacidad.html">política de privacidad</a> y las <a href="condiciones-de-reserva.html">condiciones de reserva</a>. Usamos tu nombre y correo solo para esta reserva.</span><span class="en">I have read the <a href="privacidad.html">privacy policy</a> and the <a href="condiciones-de-reserva.html">booking conditions</a>. We only use your name and email for this booking.</span></label></div>
 <div class="total"><span>Total</span><b id="total">70 €</b></div>
 <p class="err" id="err" role="alert"></p>
 <button class="btn" type="submit" style="width:100%"><span class="es">Reservar sin registrarme</span><span class="en">Book without an account</span></button>
@@ -483,22 +483,104 @@ pages["contacto.html"] = page("contacto.html",
     crumbs=[("Contacto", "contacto.html")], preload=preload_for("hero"))
 
 # ---------- LEGALES ----------
+PEND = '<mark class="pend">pendiente</mark>'
+def fuentes(items):
+    li = "".join(f'<li><a href="{u}" rel="noopener">{t}</a></li>' for t, u in items)
+    return f'<h2>Normativa y fuentes</h2><ul class="src">{li}</ul>'
+L_LSSI = ("Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI), arts. 10 y 22", "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758")
+L_RGPD = ("Reglamento (UE) 2016/679, General de Protección de Datos (RGPD)", "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679")
+L_LOPD = ("Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD)", "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673")
+L_CONS = ("Real Decreto Legislativo 1/2007, Ley General para la Defensa de los Consumidores y Usuarios (art. 103 l)", "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555")
+L_TUR = ("Junta de Extremadura: declaración responsable de empresa turística alternativa e inscripción en el Registro General de Empresas y Actividades Turísticas", "https://www.juntaex.es/w/3181")
+L_HOJ = ("Junta de Extremadura: hojas de reclamaciones para empresas (Decreto 144/2006)", "https://www.juntaex.es/w/1852")
+L_ODR = ("Ministerio de Consumo: la plataforma europea de resolución de litigios en línea dejó de funcionar el 20 de julio de 2025", "https://portal-cec.consumo.gob.es/es/comunicacion/noticias/2025/la-plataforma-europea-para-la-resolucion-de-litigios-en-linea-dejara-de")
+L_CK = ("AEPD: Guía sobre el uso de las cookies", "https://www.aepd.es/guias/guia-cookies.pdf")
+L_CKA = ("AEPD: Guía sobre cookies para medir la audiencia (enero de 2024)", "https://www.aepd.es/guias/guia-cookies-analiticas-externas.pdf")
+L_AEPD = ("Agencia Española de Protección de Datos: sede electrónica para reclamar", "https://sedeagpd.gob.es")
+L_UNS = ("Licencia de Unsplash", "https://unsplash.com/license")
+NOTA = '<p class="note"><b>Caso práctico de clase.</b> Estrellas de La Serena es un negocio ficticio de un ejercicio de 2.º DAM (IES Donoso Cortés). Los textos están redactados como los usaría el negocio real; lo marcado como <mark class="pend">pendiente</mark> son datos que el cliente tendría que darnos y que no inventamos. En esta web no se cobra nada y los formularios no envían datos a ningún servidor.</p>'
 LEGAL = {
-    "aviso-legal.html": ("Aviso legal", "Datos del titular y condiciones de uso de la web de Estrellas de La Serena.",
-        f"""<h2>Titular</h2><p>Estrellas de La Serena (negocio ficticio de un caso práctico de 2.º DAM). Correo: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-<h2>Objeto</h2><p>Esta web informa sobre experiencias de astroturismo y permite simular reservas. Las reservas y los pagos no son reales.</p>
-<h2>Propiedad intelectual</h2><p>Las fotografías proceden de Unsplash y se usan con su licencia. Los textos y el diseño son de elaboración propia.</p>"""),
-    "privacidad.html": ("Política de privacidad", "Qué datos pedimos, para qué los usamos y cómo ejercer tus derechos.",
-        f"""<h2>Responsable</h2><p>Estrellas de La Serena · <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-<h2>Qué datos pedimos</h2><p>En la reserva, nombre y correo electrónico. En el formulario de contacto, nombre, correo y tu mensaje.</p>
-<h2>Para qué</h2><p>Para gestionar tu reserva, avisarte si se anula por nubes y responder a tus mensajes. No los usamos para publicidad ni los cedemos a nadie.</p>
-<h2>Cuánto tiempo</h2><p>Hasta el final de la temporada en la que reservas.</p>
-<h2>Tus derechos</h2><p>Puedes pedir ver, corregir o borrar tus datos escribiendo a <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-<p>En esta versión de la web, que es un caso práctico, los formularios no envían datos a ningún servidor.</p>"""),
-    "cookies.html": ("Política de cookies", "Esta web no usa cookies propias de seguimiento. Te explicamos qué se guarda en tu navegador.",
-        """<h2>Cookies propias</h2><p>No usamos cookies de análisis ni de publicidad.</p>
-<h2>Almacenamiento local</h2><p>Guardamos en tu navegador el idioma que eliges en la página de reservas, para recordarlo la próxima vez.</p>
-<h2>Servicios de terceros</h2><p>El mapa de Google en «Cómo llegar» solo se carga si pulsas «Ver mapa». Al hacerlo, Google puede instalar sus propias cookies.</p>"""),
+    "aviso-legal.html": ("Aviso legal", "Datos del titular de Estrellas de La Serena, condiciones de uso de la web, propiedad intelectual y reclamaciones.",
+        NOTA + f"""<h2>1. Quiénes somos</h2>
+<p>En cumplimiento del artículo 10 de la LSSI, estos son los datos del titular de esta web:</p>
+<ul><li><b>Titular:</b> Estrellas de La Serena (Elena y Miguel, nombre completo {PEND})</li><li><b>NIF:</b> {PEND}</li><li><b>Domicilio:</b> Benquerencia de la Serena (Badajoz), dirección completa {PEND}</li><li><b>Correo:</b> <a href="mailto:{EMAIL}">{EMAIL}</a></li><li><b>Teléfono:</b> {PHONE}</li><li><b>Registro turístico:</b> inscrita en el Registro General de Empresas y Actividades Turísticas de Extremadura como empresa turística alternativa, n.º {PEND}</li></ul>
+<h2>2. Para qué sirve esta web</h2>
+<p>Informar sobre nuestras experiencias de astroturismo en la comarca de La Serena (observación de estrellas, ruta nocturna y observación con cena), consultar el calendario, reservar plaza, comprar tarjetas regalo y contactar con nosotros. Las condiciones de cada reserva están en <a href="condiciones-de-reserva.html">Condiciones de reserva</a>.</p>
+<h2>3. Condiciones de uso</h2>
+<p>Al navegar por la web aceptas usarla de buena fe: no introducir datos de otras personas sin su permiso, no intentar dañar la web ni acceder a partes no públicas, y no usar sus contenidos con fines comerciales sin pedirnos permiso.</p>
+<h2>4. Propiedad intelectual</h2>
+<p>Los textos, el logotipo y el diseño de la web son de Estrellas de La Serena. Las fotografías son de Unsplash y se usan según su licencia, que permite el uso gratuito, también comercial. Puedes enlazar cualquier página de la web.</p>
+<h2>5. Enlaces a otras webs</h2>
+<p>Algunos botones llevan a servicios de otras empresas, como Google Maps para calcular la ruta al punto de encuentro. No controlamos esas webs: al abrirlas se aplican sus propias condiciones y su política de privacidad.</p>
+<h2>6. Reclamaciones</h2>
+<p>Si algo no ha ido bien, escríbenos a <a href="mailto:{EMAIL}">{EMAIL}</a> y te contestamos. También tenemos hojas de reclamaciones oficiales de la Junta de Extremadura a tu disposición en cada salida; basta con pedírselas a Elena.</p>
+<p>La plataforma europea de resolución de litigios en línea (ODR) dejó de funcionar el 20 de julio de 2025, así que ya no se enlaza desde las webs de las empresas.</p>
+<h2>7. Ley aplicable</h2>
+<p>Esta web y las reservas se rigen por la ley española. Si eres consumidor, se aplican siempre las normas que te protegen.</p>
+<p class="upd">Última actualización: 4 de diciembre de 2026.</p>
+""" + fuentes([L_LSSI, L_TUR, L_HOJ, L_ODR, L_UNS])),
+    "condiciones-de-reserva.html": ("Condiciones de reserva", "Cómo funcionan las reservas de Estrellas de La Serena: grupos, luna llena, qué pasa si hay nubes, anulaciones y tarjeta regalo.",
+        NOTA + f"""<h2>1. Cómo se reserva</h2>
+<p>Eliges la experiencia, la noche en el calendario, el número de personas (hasta 15) y el idioma de la salida, español o inglés. Al terminar recibes un <b>código de reserva</b>: guárdalo, sirve para anularla.</p>
+<p>Los precios son por persona y se ven antes de reservar: observación de estrellas, 35 €; ruta nocturna, 25 €; observación con cena en el campo, 60 €. Forma y momento del pago: {PEND}.</p>
+<h2>2. Grupos</h2>
+<p>Nunca hay más de 15 personas observando a la vez. Para grupos de 16 a 30 personas hacemos dos turnos con cena; se piden en <a href="grupos-y-empresas.html">Grupos y empresas</a>, con presupuesto aparte.</p>
+<h2>3. Luna llena</h2>
+<p>No hay salidas en luna llena: el calendario no deja elegir esas noches.</p>
+<h2>4. Si hay nubes</h2>
+<p>A las 12:00 del día de la salida Elena revisa la previsión. Si el cielo no merece la pena, anulamos la salida y te avisamos antes de las 14:00. Tú eliges: <b>otra noche sin coste</b> o la <b>devolución del 100 %</b> de lo pagado.</p>
+<h2>5. Si quieres anular tú</h2>
+<p>Puedes anular desde la página <a href="reservar.html">Reservar</a> con tu código, sin llamar ni escribir. Las plazas quedan libres para otra persona. Plazos y reembolso cuando anula el cliente: {PEND} (lo decidirán Elena y Miguel).</p>
+<p>Al ser una actividad de ocio con fecha fijada, la ley no da el derecho a desistir en 14 días que existe en otras compras por internet (artículo 103 l de la Ley General para la Defensa de los Consumidores y Usuarios). Por eso explicamos aquí qué pasa si anulas.</p>
+<h2>6. Menores</h2>
+<p>Los niños son bienvenidos, siempre acompañados de un adulto que se hace cargo de ellos durante la salida.</p>
+<h2>7. El día de la salida</h2>
+<p>El punto de encuentro de tu experiencia, con su enlace a Google Maps, va en la confirmación y en <a href="como-llegar.html">Rutas y cómo llegar</a>. Trae ropa de abrigo y calzado cómodo; no uses linternas blancas ni flash, porque deslumbran al grupo.</p>
+<h2>8. Tarjeta regalo</h2>
+<p>Tiene fecha abierta y es válida durante 12 meses desde la compra. Quien la recibe elige su noche en el calendario.</p>
+<h2>9. Reclamaciones</h2>
+<p>Escríbenos a <a href="mailto:{EMAIL}">{EMAIL}</a>. También puedes pedir una hoja de reclamaciones oficial en la salida.</p>
+<p class="upd">Última actualización: 4 de diciembre de 2026.</p>
+""" + fuentes([L_CONS, L_HOJ])),
+    "privacidad.html": ("Política de privacidad", "Qué datos personales pedimos en Estrellas de La Serena, para qué, durante cuánto tiempo y cómo ejercer tus derechos.",
+        NOTA + f"""<h2>1. Responsable</h2>
+<p>Estrellas de La Serena (Elena y Miguel), NIF {PEND}, Benquerencia de la Serena (Badajoz). Contacto para todo lo relacionado con tus datos: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<h2>2. Qué datos tratamos, para qué y con qué base legal</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Dónde</th><th scope="col">Datos</th><th scope="col">Para qué</th><th scope="col">Base legal (RGPD, art. 6)</th></tr></thead><tbody>
+<tr><td>Reserva</td><td>Nombre, correo, noche, experiencia, número de personas e idioma</td><td>Gestionar tu plaza, mandarte la confirmación y avisarte si se anula por nubes</td><td>Ejecutar el contrato que pides (6.1.b)</td></tr>
+<tr><td>Tarjeta regalo</td><td>Tu nombre y correo, y el nombre de quien la recibe</td><td>Emitir la tarjeta y enviártela</td><td>Ejecutar el contrato (6.1.b)</td></tr>
+<tr><td>Contacto y grupos</td><td>Nombre, correo, motivo y mensaje</td><td>Responderte y preparar presupuestos de grupo</td><td>Medidas que pides antes de contratar (6.1.b)</td></tr>
+<tr><td>Facturación</td><td>Los datos de la factura</td><td>Cumplir las obligaciones fiscales</td><td>Obligación legal (6.1.c)</td></tr></tbody></table></div>
+<p>Los campos obligatorios son solo los necesarios para cada cosa. No hacemos perfiles ni tomamos decisiones automáticas sobre ti, y no usamos tus datos para publicidad.</p>
+<h2>3. Cuánto tiempo los guardamos</h2>
+<p>Los de la reserva y la tarjeta regalo, mientras dure la relación y, después, solo el tiempo que exijan las leyes fiscales y para atender posibles reclamaciones. Los mensajes de contacto que no acaben en reserva, hasta que contestemos y cerremos la consulta.</p>
+<h2>4. Quién más los ve</h2>
+<p>No vendemos ni cedemos tus datos. Solo los tratarían, por cuenta nuestra y con contrato, los proveedores que necesitemos para funcionar (correo, gestoría, cobro): {PEND}. Si alguno estuviera fuera del Espacio Económico Europeo, sería con las garantías del capítulo V del RGPD.</p>
+<p>Al visitar la web, tu navegador pide recursos a otros servicios, que reciben tu dirección IP: GitHub Pages (aloja la web), Google Fonts (tipografías) y Unsplash (fotografías). El mapa de Google solo se carga si pulsas «Ver mapa».</p>
+<h2>5. Tus derechos</h2>
+<p>Puedes pedirnos acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte a él o llevártelos (portabilidad), escribiendo a <a href="mailto:{EMAIL}">{EMAIL}</a>. Te contestamos en un mes como máximo. Si crees que no lo hemos hecho bien, puedes reclamar ante la Agencia Española de Protección de Datos.</p>
+<h2>6. Menores</h2>
+<p>Para reservar o escribirnos hay que tener al menos 14 años, la edad a partir de la cual la ley permite dar el consentimiento propio en España (LOPDGDD, art. 7). Las reservas con niños las hace un adulto.</p>
+<h2>7. Lo que guarda esta web en tu navegador</h2>
+<p>Está explicado en la <a href="cookies.html">política de cookies</a>. Esta versión de la web es un caso práctico: las reservas solo se guardan en tu navegador, sin nombre ni correo, y los formularios no envían nada.</p>
+<p class="upd">Última actualización: 4 de diciembre de 2026.</p>
+""" + fuentes([L_RGPD, L_LOPD, L_AEPD])),
+    "cookies.html": ("Política de cookies", "Estrellas de La Serena no usa cookies de publicidad ni de seguimiento. Qué guarda la web en tu navegador y por qué.",
+        NOTA + f"""<h2>1. Resumen</h2>
+<p>Esta web <b>no usa cookies</b>: ni propias ni de terceros, ni de análisis ni de publicidad. Por eso no te mostramos un aviso de cookies al entrar. Sí guarda tres datos en el almacenamiento de tu navegador, que la ley trata igual que a las cookies, y te los explicamos aquí.</p>
+<h2>2. Qué se guarda</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Nombre</th><th scope="col">Dónde</th><th scope="col">Para qué</th><th scope="col">Cuánto dura</th></tr></thead><tbody>
+<tr><td><code>esl-lang</code></td><td>localStorage</td><td>Recordar el idioma que elegiste en Reservar</td><td>Hasta que lo borres</td></tr>
+<tr><td><code>esl-reservas</code></td><td>localStorage</td><td>Guardar las reservas de esta demostración (código, noche, experiencia, personas, idioma), sin nombre ni correo</td><td>Hasta que lo borres</td></tr>
+<tr><td><code>esl-campana</code></td><td>sessionStorage</td><td>Saber de qué anuncio vienes (por ejemplo, <code>?utm_campaign=familias</code>) para apuntarlo en la reserva</td><td>Se borra al cerrar la pestaña</td></tr></tbody></table></div>
+<h2>3. Por qué no pedimos permiso</h2>
+<p>El idioma y las reservas son técnicos: hacen falta para darte lo que pides, y la elección de idioma es un caso que la AEPD cita expresamente como exento. La campaña solo la usamos nosotros para contar qué anuncios traen reservas: no se cruza con otros datos, no se comparte con nadie, no te sigue por otras webs y desaparece al cerrar la pestaña, como pide la AEPD para la medición de audiencia sin consentimiento.</p>
+<h2>4. Servicios de terceros</h2>
+<p>El mapa de Google en «Rutas y cómo llegar» solo se carga si pulsas «Ver mapa». Al hacerlo, Google puede instalar sus propias cookies según su política.</p>
+<h2>5. Cómo borrarlo</h2>
+<p>Desde la configuración de tu navegador, en «Privacidad» o «Datos de sitios», puedes borrar los datos de esta web cuando quieras.</p>
+<p class="upd">Última actualización: 4 de diciembre de 2026.</p>
+""" + fuentes([L_LSSI, L_CK, L_CKA])),
 }
 for slug, (t, d, body) in LEGAL.items():
     pages[slug] = page(slug, f"{t} · Estrellas de La Serena", d,
