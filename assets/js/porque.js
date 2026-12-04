@@ -43,7 +43,7 @@
     ingles: ['Página en inglés con hreflang y titular «Stargazing in Extremadura, Spain»', 'Quien busca desde Reino Unido escribe «stargazing spain» o «best stargazing spain»; Google le enseña esta página y no tiene que traducir nada', '20 % del extranjero y 16 % de los mensajes por el inglés (ficha)']
   };
   var MAP = {
-    'index.html': [['.hero h1', 'lema'], ['.hero .actions .btn', 'reservar'], ['.topbar span:last-child', 'idioma'], ['.stats', 'stats'], ['.features', 'features'], ['.cards', 'cards'], ['.cards .card:last-child .tag', 'cena'], ['.photo-band .steps', 'nubes'], ['.bg-cream .split .btn-dark', 'grupos'], ['.faq', 'faq'], ['.cta h2', 'renunciaOpiniones'], ['.footer .bottom span', 'pie']],
+    'index.html': [['.hero h1', 'lema'], ['.hero .actions .btn', 'reservar'], ['.langs', 'idioma'], ['.stats', 'stats'], ['.features', 'features'], ['.story-steps', 'cards'], ['.story-step:last-child .tag', 'cena'], ['.photo-band .steps', 'nubes'], ['.bg-cream .split .btn-dark', 'grupos'], ['.hang', 'colegios'], ['.faq', 'faq'], ['.cta h2', 'renunciaOpiniones'], ['.footer .bottom span', 'pie']],
     'experiencias.html': [['.cards', 'cards'], ['.table-wrap', 'cards'], ['.photo-band .steps', 'nubes']],
     'observacion-de-estrellas.html': [['.banner h1', 'seoExp'], ['.aside-box', 'asideExp'], ['.twocol', 'material'], ['.timeline', 'puntoEncuentro']],
     'ruta-nocturna.html': [['.banner h1', 'seoExp'], ['.aside-box', 'asideExp'], ['.twocol', 'material'], ['.timeline', 'puntoEncuentro']],

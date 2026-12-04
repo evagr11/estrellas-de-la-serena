@@ -60,12 +60,14 @@ def page(slug, title, desc, body, *, over=False, crumbs=None, schema=None, extra
     pre = f'<link rel="preload" as="image" imagesrcset="{preload}" imagesizes="100vw" fetchpriority="high">' if preload else ""
     nav = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == slug else ""}>{t}</a></li>' for h, t in NAV)
     header_cls = "header is-over" if over else "header"
-    js = "".join(f'<script src="assets/js/{s}" defer></script>' for s in ("datos.js",) + tuple(x for x in scripts if x != "datos.js") + ("faq-data.js", "asistente.js"))
+    body_cls = "has-top" if (over or body.lstrip().startswith('<section class="banner"')) else "no-top"
+    js = "".join(f'<script src="assets/js/{s}" defer></script>' for s in ("datos.js",) + tuple(x for x in scripts if x != "datos.js") + ("faq-data.js", "asistente.js", "pro.js"))
     return f"""<!DOCTYPE html>
 <html lang="{lang}" data-lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
@@ -91,15 +93,12 @@ def page(slug, title, desc, body, *, over=False, crumbs=None, schema=None, extra
 {extra_head}
 <script type="application/ld+json">{ld}</script>
 </head>
-<body>
+<body class="{body_cls}">
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="topbar"><div class="container">
-  <span class="msg">Temporada de invierno · Grupos de 15 personas como máximo · Cambio de fecha gratis si hay nubes</span>
-  <span><a href="index.html" lang="es" hreflang="es">ES</a> &nbsp;·&nbsp; <a href="en.html" lang="en" hreflang="en">EN</a></span>
-</div></div>
 <header class="{header_cls}" id="header"><div class="container">
   <a class="logo" href="index.html" aria-label="Estrellas de La Serena, inicio">{LOGO}<span><span class="logo-name">Estrellas de La Serena</span><span class="logo-tag">Astroturismo · Extremadura</span></span></a>
   <nav aria-label="Principal"><ul class="menu" id="menu">{nav}</ul></nav>
+  <span class="langs"><a href="index.html" lang="es" hreflang="es"{' aria-current="true"' if lang == 'es' else ''}>ES</a><a href="en.html" lang="en" hreflang="en"{' aria-current="true"' if lang == 'en' else ''}>EN</a></span>
   <a class="btn" href="reservar.html">Reservar</a>
   <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.5"/></svg></button>
 </div></header>
@@ -217,26 +216,70 @@ def faq_schema(groups):
 
 MATERIAL = """<div class="twocol"><div><h2>Lo ponemos nosotros</h2><ul><li>Telescopio y prismáticos para compartir</li><li>Esterillas y mantas para tumbarse</li><li>Una linterna de luz roja en préstamo</li><li>Guía en español o inglés</li>{extra}</ul></div><div><h2>Lo traes tú</h2><ul><li>Ropa de abrigo: por la noche refresca, también en verano</li><li>Calzado cerrado y cómodo</li><li>Agua</li><li>Trípode, si quieres hacer fotos del cielo</li></ul><p style="font-size:15px;color:var(--mute)"><b>Mejor no:</b> linternas blancas ni el flash del móvil. Deslumbran a todo el grupo y los ojos tardan un buen rato en volver a ver en la oscuridad.</p></div></div>"""
 
+MARQ_ITEMS = ["Nunca más de 15 personas", "Sin luna llena", "Si hay nubes, otra fecha", "Español e inglés", "La Serena · Badajoz", "Cenas con producto de la comarca"]
+STAR = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1l1.8 7.2L19 10l-7.2 1.8L10 19l-1.8-7.2L1 10l7.2-1.8z"/></svg>'
+_mq = "".join(f"<span>{t}</span>{STAR}" for t in MARQ_ITEMS)
+MARQUEE = f"""<div class="marquee" id="marquee"><div class="marquee-track"><p>{_mq}</p><p aria-hidden="true">{_mq}</p></div></div>"""
+
+def _ring():
+    import math
+    ticks = []
+    for i in range(72):
+        a = math.radians(i * 5); r1 = 292; r2 = 300 if i % 6 else 308
+        ticks.append(f'<line x1="{320+r1*math.cos(a):.1f}" y1="{320+r1*math.sin(a):.1f}" x2="{320+r2*math.cos(a):.1f}" y2="{320+r2*math.sin(a):.1f}"/>')
+    words = " ✦ ".join(["OBSERVACIÓN", "RUTA NOCTURNA", "CENA BAJO LAS ESTRELLAS", "SIN LUNA LLENA", "LA SERENA"]) + " ✦"
+    return f"""<svg class="dial" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><defs><path id="dialp" d="M320,320 m-272,0 a272,272 0 1,1 544,0 a272,272 0 1,1 -544,0"/></defs>
+<circle cx="320" cy="320" r="314" fill="none"/><circle cx="320" cy="320" r="252" fill="none"/><g class="ticks">{''.join(ticks)}</g>
+<text><textPath href="#dialp" textLength="1700">{words}</textPath></text></svg>"""
+
+def _step(i, e):
+    meta = "".join(f"<li>{m}</li>" for m in e["meta"])
+    on = " on" if i == 0 else ""
+    return f"""<li class="story-step{on}" data-step="{i}"><div class="story-mimg">{img(e['key'], e['alt'], 640, 640, '90vw')}</div>
+<p class="story-n"><span>0{i+1}</span> / 03 <span class="tag">{e['tag']}</span></p>
+<h3><a href="{e['slug']}">{e['name']}</a></h3><p class="story-txt">{e['short']}</p><ul class="meta">{meta}</ul>
+<div class="story-foot"><p class="price">{e['price']} € <small>/ persona</small></p><a class="btn" href="{e['slug']}">Ver experiencia</a></div></li>"""
+
+STORY = f"""<section class="story" id="experiencias" aria-labelledby="exp-t"><div class="story-pin"><div class="container story-grid">
+<div class="story-text"><span class="eyebrow">Experiencias</span><h2 id="exp-t">Tres maneras de <em>mirar arriba</em></h2>
+<div class="story-bar" aria-hidden="true"><i></i></div>
+<ol class="story-steps">{''.join(_step(i, e) for i, e in enumerate(EXPS))}</ol>
+<p class="story-more"><a class="link" href="experiencias.html">Comparar las tres experiencias</a></p></div>
+<div class="story-visual" aria-hidden="true">{_ring()}<div class="plate">{''.join(img(e['key'], '', 640, 640, '(max-width:900px) 0px, 520px', 'on' if i == 0 else '') for i, e in enumerate(EXPS))}</div><span class="story-star">{STAR}</span></div>
+</div></div></section>"""
+
+STATEMENT = """<section class="statement" aria-label="La promesa"><div class="container narrow">
+<p class="fill">«Prefiero cancelar a engañar». Por eso solo salimos cuando el cielo <em>merece la pena</em>.</p>
+<p class="statement-who">Elena, guía de Estrellas de La Serena</p></div></section>"""
+
+HANG_CARDS = [
+    ("cream", "-3deg", "Colegios e institutos", "Salida didáctica al cielo", "Entre semana y en invierno, cuando anochece pronto, con ficha para clase.", "grupos-y-empresas.html#colegios"),
+    ("night", "2.5deg", "Asociaciones de mayores", "Estrellas sin caminar", "En la finca, donde se llega en coche hasta el sitio, con sillas.", "grupos-y-empresas.html#mayores"),
+    ("gold", "-2deg", "Empresas", "Una noche de equipo", "Hasta 30 personas en dos turnos: unos cenan mientras otros observan.", "grupos-y-empresas.html"),
+    ("cream", "3deg", "Regalos", "Tarjeta regalo con fecha abierta", "Quien la recibe elige su noche sin luna. Válida 12 meses.", "regalos.html"),
+]
+HANG = f"""<section class="section hang-sec"><div class="container"><div class="center"><span class="eyebrow">Más formas de mirar arriba</span><h2>No solo para <em>parejas</em></h2></div>
+<div class="hang-wrap"><svg class="hang-line" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 10 Q600 90 1200 10"/></svg>
+<ul class="hang">{''.join(f'<li class="hcard hc-{c}" style="--r:{r};--i:{i}"><span class="clip" aria-hidden="true"></span><span class="eyebrow">{ey}</span><h3><a href="{h}">{t}</a></h3><p>{d}</p><span class="go" aria-hidden="true">→</span></li>' for i, (c, r, ey, t, d, h) in enumerate(HANG_CARDS))}</ul></div></div></section>"""
+
 pages = {}
 
 # ---------- INICIO ----------
 pages["index.html"] = page("index.html",
     "Ver estrellas en Extremadura · Estrellas de La Serena",
     "Astroturismo en Extremadura: ver estrellas con guía en La Serena (Badajoz), con cena o con niños, en español o inglés. Sin luna llena y con cambio de fecha si hay nubes.",
-    f"""<section class="hero">{bg('hero', '')}<div class="container"><div class="hero-text">
+    f"""<section class="hero">{bg('hero', '')}<div class="glow" aria-hidden="true"></div><div class="container"><div class="hero-text">
 <span class="eyebrow">Astroturismo en Extremadura</span>
 <h1>Ver estrellas en <em>La Serena</em>, Extremadura</h1>
 <p class="lead">Observación de estrellas guiada en grupos pequeños, lejos de la luz de las ciudades. Solo salimos cuando el cielo merece la pena.</p>
 <div class="actions"><a class="btn" href="reservar.html">Ver fechas disponibles</a><a class="btn btn-outline" href="experiencias.html">Nuestras experiencias</a></div>
 <ul class="stats"><li><b>15</b><span>personas máx.</span></li><li><b>ES · EN</b><span>guía bilingüe</span></li><li><b>4,9</b><span>en salidas con cena</span></li></ul>
-</div></div></section>
+</div></div><a class="scroll-cue" href="#marquee" aria-label="Bajar"><span></span></a></section>
+{MARQUEE}
 {FEATURES}
-<section class="section"><div class="container">
-<div class="center"><span class="eyebrow">Experiencias</span><h2>Tres maneras de mirar arriba</h2><hr class="divider"></div>
-<div class="cards">{''.join(card(e) for e in EXPS)}</div>
-<p class="center" style="margin-top:40px"><a class="link" href="experiencias.html">Comparar las tres experiencias</a></p>
-</div></section>
-<section class="section" style="padding-top:0"><div class="container split">
+{STORY}
+{STATEMENT}
+<section class="section" style="padding-top:clamp(40px,6vw,80px)"><div class="container split">
 <div class="frame">{img('guia', 'Telescopio en un trípode bajo la Vía Láctea', 600, 750, '(max-width:900px) 100vw, 560px')}</div>
 <div><span class="eyebrow">Quiénes somos</span><h2>Preferimos cancelar a <em>enseñarte un cielo tapado</em></h2>
 <p>Somos Elena y Miguel. Elena es guía de astronomía y Miguel organiza las cenas en el campo con productores de La Serena, una de las llanuras más abiertas de Extremadura, donde el cielo llega hasta el horizonte.</p>
@@ -248,10 +291,7 @@ pages["index.html"] = page("index.html",
 <p>Para que todo el mundo mire con calma, nunca hay más de 15 personas observando a la vez. De 16 a 30, un turno cena mientras el otro observa, y después cambiáis.</p>
 <a class="btn btn-dark" href="grupos-y-empresas.html">Ver propuesta para grupos</a></div>
 <div class="frame">{img('grupo', 'Grupo de personas bajo el cielo estrellado en lo alto de una colina', 600, 750, '(max-width:900px) 100vw, 560px')}</div></div></section>
-<section class="section"><div class="container"><div class="center"><span class="eyebrow">Más formas de mirar arriba</span><h2>No solo para parejas</h2><hr class="divider"></div>
-<div class="cards"><article class="card"><div class="card-body"><span class="eyebrow">Colegios e institutos</span><h3><a href="grupos-y-empresas.html#colegios">Salida didáctica al cielo</a></h3><p>Entre semana y en invierno, cuando anochece pronto, con ficha para clase.</p></div></article>
-<article class="card"><div class="card-body"><span class="eyebrow">Asociaciones de mayores</span><h3><a href="grupos-y-empresas.html#mayores">Estrellas sin caminar</a></h3><p>En la finca, donde se llega en coche hasta el sitio, con sillas.</p></div></article>
-<article class="card"><div class="card-body"><span class="eyebrow">Regalos</span><h3><a href="regalos.html">Tarjeta regalo con fecha abierta</a></h3><p>Quien la recibe elige su noche sin luna. Válida 12 meses.</p></div></article></div></div></section>
+{HANG}
 <section class="section"><div class="container"><div class="center"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que más nos preguntáis</h2><hr class="divider"></div>
 <div class="faq">{faq_html([(None, FAQ[0][1][:2] + FAQ[1][1][:2] + FAQ[2][1][:1])], headings=False)}</div>
 <p class="center" style="margin-top:30px"><a class="link" href="preguntas-frecuentes.html">Ver todas las preguntas</a></p></div></section>
