@@ -382,3 +382,8 @@ input,select,textarea{border-radius:12px}
 .prose ul.src{font-size:14px}.prose ul.src li{margin-bottom:6px}
 .prose code{font-size:.9em;background:var(--cream);padding:1px 6px;border-radius:6px}
 .no-top .header .container{background:rgba(13,19,42,.92)}
+/* cambios tras la prueba con usuario (9 dic.) */
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,164,92,0)}40%{box-shadow:0 0 0 6px rgba(201,164,92,.45)}}
+.pulse{animation:pulse 1.2s ease 2;border-radius:6px}
+@media(max-width:600px){.ok dl{grid-template-columns:minmax(0,1fr);gap:2px 0}.ok dd{margin:0 0 10px}
+.asis-btn{padding:0;width:52px;height:52px;font-size:0;right:14px;bottom:14px}.asis-btn::before{content:"?";font:600 24px/52px "Cormorant Garamond",serif;display:block;text-align:center}}
