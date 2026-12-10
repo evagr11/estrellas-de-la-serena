@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulación de la campaña · Estrellas de La Serena</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://evagr11.github.io/estrellas-de-la-serena/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--night:#0f1630;--gold:#c9a45c;--gd:#8a6a2c;--cream:#f7f3ea;--ink:#1c2233;--mute:#5b6070}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Jost,Arial,sans-serif;color:var(--ink);background:var(--cream)}
+a{color:var(--gd)}
+.top{position:sticky;top:0;z-index:20;background:rgba(15,22,48,.96);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:1320px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;flex:none;color:#fff;text-decoration:none;font:600 20px "Cormorant Garamond",serif}
+.brand svg{width:18px;height:18px;fill:var(--gold)}
+.brand small{font:500 11px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-left:4px}
+nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.grp{display:flex;align-items:center;gap:4px;flex:none}
+.gl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9aa0c0;margin-right:4px}
+nav a{color:#e5e7f2;text-decoration:none;font-size:13px;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:background .2s}
+nav a:hover{background:rgba(255,255,255,.1)}nav a[aria-current]{background:var(--gold);color:#1c1406;font-weight:600}
+main{max-width:1320px;margin:0 auto;padding:34px 20px 20px}
+.panel{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px;align-items:start;animation:in .5s ease both}
+.panel[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.info{position:sticky;top:96px}
+.eye{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gd);font-weight:600;margin:0 0 8px}
+h2{font:600 40px/1.05 "Cormorant Garamond",serif;margin:0 0 22px;color:var(--night)}
+dl{margin:0}dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gd);font-weight:600;margin-top:14px}dd{margin:4px 0 0;color:#2b3042}
+.orig{margin-top:22px;font-size:14px}
+.stage{background:radial-gradient(circle at 50% 30%,#1b2550,#0c1229 70%);border-radius:28px;padding:40px 24px 50px;display:flex;flex-direction:column;align-items:center;min-height:860px}
+.net{color:#c9cce0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 22px}
+/* móvil */
+.phone{position:relative;width:360px;height:760px;border-radius:52px;background:#05070d;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 0 0 2px #2a2f3d}
+.notch{position:absolute;top:22px;left:50%;width:96px;height:26px;margin-left:-48px;border-radius:20px;background:#05070d}
+.screen{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;background:#fff;color:#111;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px}
+.screen.dark{background:#000;color:#fff}
+.screen svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.sb{position:absolute;top:0;left:0;right:0;z-index:5;height:44px;display:flex;justify-content:space-between;align-items:center;padding:10px 26px 0;font-weight:600;font-size:13px}
+.sb-d{color:#fff}.sb-r{display:flex;gap:3px;align-items:flex-end}.sb-r i{display:block;width:4px;background:currentColor;border-radius:1px}.sb-r i:nth-child(1){height:5px}.sb-r i:nth-child(2){height:8px}.sb-r i:nth-child(3){height:11px}
+.av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--night);flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--gold)}
+.screen .av svg{width:15px;height:15px;fill:var(--gold);stroke:none}
+/* reel */
+.reel{position:absolute;inset:0}.reel>img{width:100%;height:100%;object-fit:cover}.reel.fit{background:#05070d}.reel.fit>img{object-fit:contain;padding-bottom:120px}
+.reel-top{position:absolute;top:48px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;font-size:18px;text-shadow:0 1px 4px #000}
+.reel-side{position:absolute;right:12px;bottom:150px;display:flex;flex-direction:column;gap:22px}.reel-side svg{width:28px;height:28px;filter:drop-shadow(0 1px 3px #000)}
+.reel-bot{position:absolute;left:0;right:0;bottom:0;padding:60px 64px 22px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.who{display:flex;align-items:center;gap:8px;margin:0 0 6px}.who span:last-child{font-size:11px;opacity:.8}
+.cap{margin:0 0 10px;font-size:13px;line-height:1.35}
+.cta-bar{display:flex;justify-content:space-between;align-items:center;margin-right:-48px;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,.92);color:#111;text-decoration:none;font-weight:600}
+/* feed tipo Instagram */
+.app-h{position:absolute;top:44px;left:0;right:0;z-index:4;height:44px;display:flex;align-items:center;gap:16px;padding:0 16px;background:#fff;border-bottom:1px solid #eee}.app-h b{font-size:20px;margin-right:auto}
+.feed{position:absolute;top:88px;bottom:0;left:0;right:0;overflow:auto}.feed.grey{background:#f0f2f5}
+.post .ph,.card .ph,.lpost .ph{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0}.ph span{display:flex;flex-direction:column;line-height:1.2;margin-right:auto}.ph small{color:#65676b;font-size:11px}
+.post img{display:block;width:100%;object-fit:cover}.r45{aspect-ratio:4/5}.r19{aspect-ratio:1.9/1}
+.cta-strip{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #eee;color:#111;text-decoration:none;font-weight:600}
+.acts{display:flex;gap:14px;padding:8px 12px 2px;margin:0}.sp{flex:1}
+.pcap{padding:4px 12px 12px;margin:0;line-height:1.35}
+.skel{height:420px;margin:10px 12px;border-radius:10px;background:linear-gradient(90deg,#eceef1,#f6f7f9,#eceef1)}
+/* tipo Facebook */
+.app-h.fb b{color:#1b4fbf}
+.card{background:#fff;margin-top:8px}.ftxt{padding:0 12px 10px;margin:0;line-height:1.4}.card img{display:block;width:100%;object-fit:cover}
+.linkbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f0f2f5}.linkbar span{display:flex;flex-direction:column;flex:1;line-height:1.25}.linkbar small{color:#65676b;font-size:10px}
+.linkbar a{background:#e4e6eb;color:#111;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:6px;white-space:nowrap}
+.fbacts{display:flex;justify-content:space-around;padding:10px 0;margin:0 12px;border-top:1px solid #e4e6eb;color:#65676b;font-weight:600;font-size:12px}
+/* buscador */
+.serp{position:absolute;top:44px;bottom:0;left:0;right:0;overflow:auto;padding:10px 14px}
+.qbox{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:24px;box-shadow:0 1px 6px rgba(32,33,36,.25);font-size:14px}.qbox svg{width:18px;height:18px;color:#5f6368}
+.tabs{display:flex;gap:16px;font-size:13px;color:#5f6368;border-bottom:1px solid #eee;padding:12px 4px 8px;margin:0 0 12px}.tabs b{color:#1a0dab;border-bottom:2px solid #1a0dab;padding-bottom:6px}
+.spon{font-weight:700;font-size:13px;margin:0 0 6px}.site{display:flex;align-items:center;gap:10px;margin:0 0 6px}.site span{display:flex;flex-direction:column;line-height:1.2}.site small{color:#4d5156;font-size:11px}
+.serp .av{width:26px;height:26px;box-shadow:none}.serp .av svg{width:12px;height:12px}
+.atitle{display:block;color:#1a0dab;font-size:18px;line-height:1.3;text-decoration:none;margin:2px 0 6px}.adesc{color:#4d5156;margin:0 0 8px;line-height:1.45}
+.slinks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.slinks a{color:#1a0dab;text-decoration:none;border:1px solid #dadce0;border-radius:16px;padding:5px 10px;font-size:12px}
+.other{color:#70757a;font-size:12px;margin:0 0 10px}.res{padding:10px 0 16px;border-top:1px solid #f1f1f1}.res i{display:block;height:9px;border-radius:5px;background:#eceef1;margin-bottom:8px}.res .l1{width:55%;height:12px;background:#dfe3f3}.res .l2{width:95%}.res .l3{width:75%}
+/* chat */
+.wa-h{position:absolute;top:44px;left:0;right:0;height:56px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#1f2c34;color:#e9edef}.wa-h span{display:flex;flex-direction:column;line-height:1.2}.wa-h small{font-size:11px;color:#8696a0}
+.av2{display:grid!important;place-items:center;width:36px;height:36px;border-radius:50%;background:#6b7c85;color:#fff;font-weight:700;flex:none}
+.wa-body{position:absolute;top:100px;bottom:58px;left:0;right:0;overflow:auto;padding:14px 12px;background:#0b141a}
+.day{width:max-content;margin:0 auto 14px;padding:4px 10px;border-radius:8px;background:#182229;color:#8696a0;font-size:11px}
+.msg{max-width:82%;margin-left:auto;padding:4px 4px 6px;border-radius:10px 2px 10px 10px;background:#005c4b;color:#e9edef}.msg img{display:block;width:100%;border-radius:8px}.msg p{margin:6px 6px 2px;line-height:1.35}.msg small{display:block;text-align:right;margin-right:6px;font-size:10px;color:#a7c6bf}
+.wa-in{position:absolute;left:0;right:0;bottom:0;height:58px;padding:10px 12px;background:#0b141a}.wa-in span{display:block;padding:9px 14px;border-radius:20px;background:#1f2c34;color:#8696a0}
+/* tablón */
+.board{position:relative;width:min(760px,100%);aspect-ratio:4/3;border-radius:10px;border:14px solid #7a5534;background:#c49a6c radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.5px) 0 0/7px 7px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.poster{position:absolute;left:31%;top:6%;width:38%;transform:rotate(-1.5deg);box-shadow:0 10px 22px rgba(0,0,0,.35)}.poster img{display:block;width:100%}
+.tack{position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#c0392b;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.note{position:absolute;padding:12px;background:#fdf6c9;box-shadow:0 6px 12px rgba(0,0,0,.25);font:600 13px system-ui,sans-serif;color:#555}.note i{display:block;height:6px;margin-top:9px;border-radius:3px;background:#e7dca2}
+.n1{left:5%;top:9%;width:20%;transform:rotate(2deg)}.n2{left:6%;top:52%;width:21%;transform:rotate(-3deg);background:#dfeefd}.n2 i{background:#c3d9f0}.n3{right:5%;top:30%;width:20%;transform:rotate(3deg);background:#fff}.n3 i{background:#e8e8e8}
+.board-l{position:absolute;left:0;right:0;bottom:-48px;text-align:center;color:#c9cce0;font-size:12px}
+/* navegador */
+.browser{width:min(980px,100%);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 80px rgba(0,0,0,.5);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;color:#111}
+.browser svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.browser .av svg{width:15px;height:15px;fill:var(--gold);stroke:none}
+.bbar{display:flex;align-items:center;gap:14px;height:42px;padding:0 14px;background:#e9ebef}.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.url{flex:1;max-width:520px;margin:0 auto;padding:6px 14px;border-radius:8px;background:#fff;color:#5f6368;font-size:12px;text-align:center}
+.bbody{height:640px;overflow:hidden}
+.mail{display:grid;grid-template-columns:150px 250px 1fr;height:100%}.mside{padding:14px;background:#f6f8fc}.mside p{margin:0 0 6px;padding:7px 12px;border-radius:16px;color:#444}.mside .new{background:#c2e7ff;font-weight:600;width:max-content}.mside .on{background:#d3e3fd;font-weight:600}
+.mlist{list-style:none;margin:0;padding:0;border-right:1px solid #eee;overflow:hidden}.row{padding:12px 14px;border-bottom:1px solid #f1f1f1}.row b,.row span{display:block}.row span{color:#444;font-size:12px}.unread{background:#eef3fd}.row i{display:block;height:8px;width:60%;border-radius:4px;background:#eceef1;margin:4px 0}.row i.w{width:90%}
+.mread{overflow:auto;background:#fff}.mread img{display:block;width:100%}
+.li{display:grid;grid-template-columns:180px 1fr 180px;gap:18px;height:100%;padding:18px;background:#f4f2ee;overflow:auto}
+.lcard{align-self:start;border-radius:10px;background:#fff;overflow:hidden;padding-bottom:14px}.lcard i{display:block;height:8px;margin:10px 14px 0;border-radius:4px;background:#eceef1}.lcard i.w{width:60%}.lbg{display:block;height:48px;background:#c9cfda}.lav{display:block;width:52px;height:52px;margin:-26px auto 0;border-radius:50%;background:#9aa3b5;border:3px solid #fff}.lcard.r{padding-top:4px}
+.lpost{align-self:start;border-radius:10px;background:#fff;overflow:hidden}.lpost img{display:block;width:100%}.lpost .av{box-shadow:none;border-radius:6px}
+footer{max-width:1320px;margin:0 auto;padding:30px 20px 50px;color:var(--mute);font-size:13px}
+@media(max-width:980px){.panel{grid-template-columns:minmax(0,1fr);gap:24px}.info{position:static}.stage{min-height:0;padding:28px 10px 40px}.mail{grid-template-columns:0 0 1fr}.mside,.mlist{display:none}.li{grid-template-columns:1fr}.lcard{display:none}.bbody{height:560px}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center;margin-bottom:-90px}.top-in{flex-wrap:wrap;gap:8px}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+</style></head><body>
+<header class="top"><div class="top-in"><a class="brand" href="../"><svg viewBox="0 0 20 20"><path d="M10 1l1.8 7.2L19 10l-7.2 1.8L10 19l-1.8-7.2L1 10l7.2-1.8z"/></svg>Estrellas de La Serena<small>Simulación de la campaña</small></a><nav aria-label="Anuncios"><div class="grp"><span class="gl">A · 18-34</span><a href="#A1" data-id="A1">Reel</a><a href="#A2" data-id="A2">Regalo</a></div><div class="grp"><span class="gl">B · 35-54</span><a href="#B1" data-id="B1">Google</a><a href="#B2" data-id="B2">Familias</a></div><div class="grp"><span class="gl">C · 55+</span><a href="#C1" data-id="C1">Cartel</a><a href="#C1w" data-id="C1w">WhatsApp</a><a href="#C2" data-id="C2">Facebook</a></div><div class="grp"><span class="gl">D · Colegios</span><a href="#D1" data-id="D1">Correo</a></div><div class="grp"><span class="gl">E · Empresas</span><a href="#E1" data-id="E1">LinkedIn</a></div><div class="grp"><span class="gl">F · Extranjeros</span><a href="#F1" data-id="F1">Inglés</a></div><div class="grp"><span class="gl">Lanzamiento</span><a href="#L1" data-id="L1">1 · Web</a><a href="#L2" data-id="L2">2 · Nubes</a><a href="#L3" data-id="L3">3 · Grupos</a></div></nav></div></header>
+<main><section class="panel" id="p-A1" data-id="A1" hidden>
+<div class="info"><p class="eye">Línea A · 18-34 años</p><h2>Reel de 15 s en Instagram y TikTok</h2>
+<dl><dt>A quién</dt><dd>Parejas y grupos de amigos. El 65 % de 18-24 y el 58 % de 25-34 usan TikTok (DNR 2026).</dd><dt>Cuándo</dt><dd>San Valentín, Perseidas y Navidad</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/cena-bajo-las-estrellas.html?utm_campaign=jovenes">…/cena-bajo-las-estrellas.html?utm_campaign=jovenes</a></dd><dt>Cómo se mide</dt><dd>Reservas de la cena con la campaña «jovenes» en el panel</dd></dl>
+<p class="orig"><a href="img/A1.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">Instagram Reels · TikTok</p><div class="phone"><div class="screen dark"><div class="sb sb-d"><span>21:10</span><span class="sb-r"><i></i><i></i><i></i></span></div><div class="reel"><img src="img/A1.jpg" alt="">
+<div class="reel-top"><b>Reels</b><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></div>
+<div class="reel-side"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div>
+<div class="reel-bot"><p class="who"><span class="av"><svg viewBox="0 0 20 20"><path d="M10 1l1.8 7.2L19 10l-7.2 1.8L10 19l-1.8-7.2L1 10l7.2-1.8z"/></svg></span><b>estrellasdelaserena</b><span>Patrocinado</span></p><p class="cap">Cena y telescopio bajo un cielo sin luna 🌌</p><a class="cta-bar" href="#">Reservar<span>›</span></a></div></div></div><span class="notch"></span></div></div></section><section class="panel" id="p-A2" data-id="A2" hidden>
+<div class="info"><p class="eye">Línea A · 18-34 años</p><h2>Publicación en Instagram</h2>
+<dl><dt>A quién</dt><dd>Quien busca un regalo diferente. El 84 % de los menores de 24 usa Instagram (DNR 2026).</dd><dt>Cuándo</dt><dd>Noviembre-diciembre y San Valentín</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/regalos.html?utm_campaign=jovenes">…/regalos.html?utm_campaign=jovenes</a></dd><dt>Cómo se mide</dt><dd>Tarjetas regalo vendidas con la campaña «jovenes»</dd></dl>
+<p class="orig"><a href="img/A2.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">Instagram · feed</p><div class="phone"><div class="screen"><div class="sb"><span>21:10</span><span class="sb-r"><i></i><i></i><i></i></span></div><div class="app-h"><b>Inicio</b><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg></div><div class="feed">
+<div class="post"><p class="ph"><span class="av"><svg viewBox="0 0 20 20"><path d="M10 1l1.8 7.2L19 10l-7.2 1.8L10 19l-1.8-7.2L1 10l7.2-1.8z"/></svg></span><span><b>estrellasdelaserena</b><small>Publicidad</small></span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></p>
+<img class="r45" src="img/A2.jpg" alt=""><a class="cta-strip" href="#">Regalar ahora<span>›</span></a>
+<p class="acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></p>
+<p class="pcap"><b>estrellasdelaserena</b> Regala una noche de estrellas ✨ Quien la recibe elige su noche sin luna. Válida 12 meses.</p></div><div class="skel"></div></div></div><span class="notch"></span></div></div></section><section class="panel" id="p-B1" data-id="B1" hidden>
+<div class="info"><p class="eye">Línea B · 35-54 años (prioritaria)</p><h2>Anuncio en la búsqueda de Google</h2>
+<dl><dt>A quién</dt><dd>Familias que ya están buscando el plan. Es el grupo más numeroso: 42-53 años (Solano-Sánchez 2024).</dd><dt>Cuándo</dt><dd>Puentes, Semana Santa y verano</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/ruta-nocturna.html?utm_campaign=familias">…/ruta-nocturna.html?utm_campaign=familias</a></dd><dt>Cómo se mide</dt><dd>Clics del anuncio y reservas «familias»; se limita el gasto diario</dd></dl>
+<p class="orig"><a href="img/B1.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">Google · búsqueda en el móvil</p><div class="phone"><div class="screen"><div class="sb"><span>21:10</span><span class="sb-r"><i></i><i></i><i></i></span></div><div class="serp"><div class="qbox"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span>ver estrellas en Extremadura con niños</span></div>
+<p class="tabs"><b>Todo</b><span>Imágenes</span><span>Mapas</span><span>Noticias</span></p>
+<div class="ad"><p class="spon">Patrocinado</p><p class="site"><span class="av"><svg viewBox="0 0 20 20"><path d="M10 1l1.8 7.2L19 10l-7.2 1.8L10 19l-1.8-7.2L1 10l7.2-1.8z"/></svg></span><span><b>Estrellas de La Serena</b><small>evagr11.github.io › ruta-nocturna</small></span></p>
+<a class="atitle" href="#">Ver estrellas en familia · Ruta nocturna en La Serena · 25 €</a>
+<p class="adesc">Sendero fácil para niños, sin luna llena y con guía en español o inglés. Si hay nubes, otra noche o tu dinero. Reserva sin registrarte.</p>
+<p class="slinks"><a href="#">Ver fechas</a><a href="#">Observación con telescopio</a><a href="#">Cómo llegar</a><a href="#">Preguntas frecuentes</a></p></div>
+<p class="other">Otros resultados</p><div class="res"><i class="l1"></i><i class="l2"></i><i class="l3"></i></div><div class="res"><i class="l1"></i><i class="l2"></i><i class="l3"></i></div><div class="res"><i class="l1"></i><i class="l2"></i><i class="l3"></i></div></div></div><span class="notch"></span></div></div></section><section class="panel" id="p-B2" data-id="B2" hidden>
+<div class="info"><p class="eye">Línea B · 35-54 años</p><h2>Publicación en Facebook e Instagram</h2>
+<dl><dt>A quién</dt><dd>Madres y padres. El 18 % de los mensajes pregunta por niños (ficha).</dd><dt>Cuándo</dt><dd>Puentes, Semana Santa y verano</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/ruta-nocturna.html?utm_campaign=familias">…/ruta-nocturna.html?utm_campaign=familias</a></dd><dt>Cómo se mide</dt><dd>Reservas de la ruta nocturna con «familias»</dd></dl>
+<p class="orig"><a href="img/B2.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">Facebook · feed</p><div class="phone"><div class="screen"><div class="sb"><span>21:10</span><span class="sb-r"><i></i><i></i><i></i></span></div><div class="app-h fb"><b>Inicio</b><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div class="feed grey">
+<div class="card"><p class="ph"><span class="av"><svg viewBox="0 0 20 20"><path d="M10 1l1.8 7.2L19 10l-7.2 1.8L10 19l-1.8-7.2L1 10l7.2-1.8z"/></svg></span><span><b>Estrellas de La Serena</b><small>Publicidad</small></span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></p>
+<p class="ftxt">Un paseo fácil hasta el castillo de Benquerencia para ver estrellas con los peques. Te prestamos la linterna roja 🔴</p><img class="r45" src="img/B2.jpg" alt="">
+<div class="linkbar"><span><small>EVAGR11.GITHUB.IO</small><b>Ruta nocturna en familia · 25 €</b></span><a href="#">Ver fechas</a></div>
+<p class="fbacts"><span>Me gusta</span><span>Comentar</span><span>Compartir</span></p></div><div class="skel"></div></div></div><span class="notch"></span></div></div></section><section class="panel" id="p-C1" data-id="C1" hidden>
+<div class="info"><p class="eye">Línea C · 55 años o más</p><h2>Cartel A4 en hogares del pensionista y oficinas de turismo</h2>
+<dl><dt>A quién</dt><dd>Mayores y asociaciones. Solo el 40 % de los mayores de 55 reserva online (YouGov 2026): por eso lleva teléfono.</dd><dt>Cuándo</dt><dd>De octubre a mayo, entre semana</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/grupos-y-empresas.html?utm_campaign=mayores#mayores">…/grupos-y-empresas.html?utm_campaign=mayores#mayores</a></dd><dt>Cómo se mide</dt><dd>Llamadas y salidas de grupo apuntadas a mano en el panel</dd></dl>
+<p class="orig"><a href="img/C1.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">Cartel impreso</p><div class="board"><div class="note n1"><b>Taller de memoria</b><i></i><i></i></div><div class="note n2"><b>Excursión</b><i></i><i></i><i></i></div>
+<div class="poster"><span class="tack"></span><img src="img/C1.jpg" alt="Cartel A4 «Estrellas sin caminar»"></div><div class="note n3"><b>Horario</b><i></i><i></i></div>
+<p class="board-l">Tablón de un hogar del pensionista (simulación)</p></div></div></section><section class="panel" id="p-C1w" data-id="C1w" hidden>
+<div class="info"><p class="eye">Línea C · 55 años o más</p><h2>La misma imagen, por WhatsApp a las asociaciones</h2>
+<dl><dt>A quién</dt><dd>El 89 % de los mayores de 55 usa WhatsApp (DNR 2026). Se manda a la persona de contacto de cada asociación.</dd><dt>Cuándo</dt><dd>De octubre a mayo</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/grupos-y-empresas.html?utm_campaign=mayores#mayores">…/grupos-y-empresas.html?utm_campaign=mayores#mayores</a></dd><dt>Cómo se mide</dt><dd>Respuestas y salidas de grupo cerradas</dd></dl>
+<p class="orig"><a href="img/C1.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">WhatsApp · chat</p><div class="phone"><div class="screen"><div class="sb"><span>21:10</span><span class="sb-r"><i></i><i></i><i></i></span></div><div class="wa-h"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg><span class="av2">AM</span><span><b>Asociación de mayores (ejemplo)</b><small>en línea</small></span></div>
+<div class="wa-body"><p class="day">HOY</p>
+<div class="msg out"><img src="img/C1.jpg" alt=""><p>Hola, os dejo el cartel por si os interesa una salida entre semana para ver estrellas sin caminar. Lo organizamos todo por teléfono 🙂</p><small>21:08 ✓✓</small></div></div>
+<div class="wa-in"><span>Mensaje</span></div></div><span class="notch"></span></div></div></section><section class="panel" id="p-C2" data-id="C2" hidden>
+<div class="info"><p class="eye">Línea C · 55 años o más</p><h2>Publicación en Facebook</h2>
+<dl><dt>A quién</dt><dd>El 72 % de los mayores de 65 usa Facebook (DNR 2026).</dd><dt>Cuándo</dt><dd>De octubre a mayo</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/grupos-y-empresas.html?utm_campaign=mayores#mayores">…/grupos-y-empresas.html?utm_campaign=mayores#mayores</a></dd><dt>Cómo se mide</dt><dd>Llamadas y reservas «mayores»</dd></dl>
+<p class="orig"><a href="img/C2.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">Facebook · feed</p><div class="phone"><div class="screen"><div class="sb"><span>21:10</span><span class="sb-r"><i></i><i></i><i></i></span></div><div class="app-h fb"><b>Inicio</b><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div class="feed grey">
+<div class="card"><p class="ph"><span class="av"><svg viewBox="0 0 20 20"><path d="M10 1l1.8 7.2L19 10l-7.2 1.8L10 19l-1.8-7.2L1 10l7.2-1.8z"/></svg></span><span><b>Estrellas de La Serena</b><small>Publicidad</small></span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></p>
+<p class="ftxt">Estrellas sin caminar: en coche hasta la mesa, con sillas y cena de la comarca. Lo organizamos por teléfono con tu asociación.</p><img class="r19" src="img/C2.jpg" alt="">
+<div class="linkbar"><span><small>EVAGR11.GITHUB.IO</small><b>Salidas para asociaciones de mayores</b></span><a href="#">Llamar</a></div>
+<p class="fbacts"><span>Me gusta</span><span>Comentar</span><span>Compartir</span></p></div><div class="skel"></div></div></div><span class="notch"></span></div></div></section><section class="panel" id="p-D1" data-id="D1" hidden>
+<div class="info"><p class="eye">Línea D · Colegios</p><h2>Correo a los centros de la comarca</h2>
+<dl><dt>A quién</dt><dd>Profesorado. El 8,3 % de las actividades del observatorio de El Anillo fueron con escolares (Junta de Extremadura).</dd><dt>Cuándo</dt><dd>Septiembre y enero, cuando se programan las salidas</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/grupos-y-empresas.html?utm_campaign=colegios#colegios">…/grupos-y-empresas.html?utm_campaign=colegios#colegios</a></dd><dt>Cómo se mide</dt><dd>Presupuestos pedidos por centros</dd></dl>
+<p class="orig"><a href="img/D1.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">Correo electrónico</p><div class="browser"><div class="bbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">correo del centro educativo</span></div><div class="bbody"><div class="mail"><aside class="mside"><p class="new">Redactar</p><p class="on">Recibidos</p><p>Destacados</p><p>Enviados</p><p>Borradores</p></aside>
+<ul class="mlist"><li class="row unread"><b>Estrellas de La Serena</b><span>Una salida didáctica al cielo de La Serena</span></li><li class="row"><i></i><i class="w"></i></li><li class="row"><i></i><i class="w"></i></li><li class="row"><i></i><i class="w"></i></li><li class="row"><i></i><i class="w"></i></li><li class="row"><i></i><i class="w"></i></li></ul><div class="mread"><img src="img/D1.jpg" alt="Correo a los colegios"></div></div></div></div></div></section><section class="panel" id="p-E1" data-id="E1" hidden>
+<div class="info"><p class="eye">Línea E · Empresas</p><h2>Publicación en LinkedIn</h2>
+<dl><dt>A quién</dt><dd>Empresas de Don Benito, Villanueva y Mérida. El 20 % de los mensajes son de grupos (ficha).</dd><dt>Cuándo</dt><dd>Octubre-noviembre (cenas de Navidad) y primavera</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/grupos-y-empresas.html?utm_campaign=empresas">…/grupos-y-empresas.html?utm_campaign=empresas</a></dd><dt>Cómo se mide</dt><dd>Presupuestos de empresa con «empresas»</dd></dl>
+<p class="orig"><a href="img/E1.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">LinkedIn · feed en el ordenador</p><div class="browser"><div class="bbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">red profesional · inicio</span></div><div class="bbody"><div class="li"><aside class="lcard"><span class="lbg"></span><span class="lav"></span><i></i><i class="w"></i></aside>
+<div class="lpost"><p class="ph"><span class="av"><svg viewBox="0 0 20 20"><path d="M10 1l1.8 7.2L19 10l-7.2 1.8L10 19l-1.8-7.2L1 10l7.2-1.8z"/></svg></span><span><b>Estrellas de La Serena</b><small>Promocionado</small></span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></p>
+<p class="ftxt">¿Buscáis una cena de empresa diferente? Cena con productos de la comarca y observación con telescopio en dos turnos, para grupos de 16 a 30 personas. Entre semana hay más fechas.</p>
+<img src="img/E1.jpg" alt="Publicación para empresas"><div class="linkbar"><span><small>evagr11.github.io</small><b>Grupos y empresas · Estrellas de La Serena</b></span><a href="#">Pedir presupuesto</a></div>
+<p class="fbacts"><span>Recomendar</span><span>Comentar</span><span>Compartir</span></p></div>
+<aside class="lcard r"><i></i><i class="w"></i><i></i><i class="w"></i></aside></div></div></div></div></section><section class="panel" id="p-F1" data-id="F1" hidden>
+<div class="info"><p class="eye">Línea F · Extranjeros</p><h2>Publicación en inglés en Instagram</h2>
+<dl><dt>A quién</dt><dd>Reino Unido y Portugal: el 20 % de los clientes; el 16 % pregunta por el inglés (ficha).</dd><dt>Cuándo</dt><dd>De marzo a agosto</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/en.html?utm_campaign=extranjeros">…/en.html?utm_campaign=extranjeros</a></dd><dt>Cómo se mide</dt><dd>Reservas «extranjeros» en la página en inglés</dd></dl>
+<p class="orig"><a href="img/F1.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">Instagram · feed</p><div class="phone"><div class="screen"><div class="sb"><span>21:10</span><span class="sb-r"><i></i><i></i><i></i></span></div><div class="app-h"><b>Inicio</b><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg></div><div class="feed">
+<div class="post"><p class="ph"><span class="av"><svg viewBox="0 0 20 20"><path d="M10 1l1.8 7.2L19 10l-7.2 1.8L10 19l-1.8-7.2L1 10l7.2-1.8z"/></svg></span><span><b>estrellasdelaserena</b><small>Publicidad</small></span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></p>
+<img class="r45" src="img/F1.jpg" alt=""><a class="cta-strip" href="#">Book now<span>›</span></a>
+<p class="acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></p>
+<p class="pcap"><b>estrellasdelaserena</b> Stargazing in English under the dark skies of La Serena, Extremadura. No full-moon nights, small groups.</p></div><div class="skel"></div></div></div><span class="notch"></span></div></div></section><section class="panel" id="p-L1" data-id="L1" hidden>
+<div class="info"><p class="eye">Lanzamiento · publicación 1</p><h2>Lanzar la web</h2>
+<dl><dt>A quién</dt><dd>Parejas y familias que nos siguen o vienen de fuera: que reserven ya sin esperar respuesta.</dd><dt>Cuándo</dt><dd>Semana del lanzamiento</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/reservar.html?utm_source=lanzamiento">…/reservar.html?utm_source=lanzamiento</a></dd><dt>Cómo se mide</dt><dd>Reservas con el enlace marcado utm_source=lanzamiento</dd></dl>
+<p class="orig"><a href="img/publicacion-1-lanzamiento.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">Instagram · feed</p><div class="phone"><div class="screen"><div class="sb"><span>21:10</span><span class="sb-r"><i></i><i></i><i></i></span></div><div class="app-h"><b>Inicio</b><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg></div><div class="feed">
+<div class="post"><p class="ph"><span class="av"><svg viewBox="0 0 20 20"><path d="M10 1l1.8 7.2L19 10l-7.2 1.8L10 19l-1.8-7.2L1 10l7.2-1.8z"/></svg></span><span><b>estrellasdelaserena</b><small>Publicidad</small></span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></p>
+<img class="r45" src="img/publicacion-1-lanzamiento.jpg" alt=""><a class="cta-strip" href="#">Reservar<span>›</span></a>
+<p class="acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></p>
+<p class="pcap"><b>estrellasdelaserena</b> Ya puedes reservar tu noche de estrellas en un minuto, sin registrarte y en español o inglés.</p></div><div class="skel"></div></div></div><span class="notch"></span></div></div></section><section class="panel" id="p-L2" data-id="L2" hidden>
+<div class="info"><p class="eye">Lanzamiento · publicación 2</p><h2>Promocionar una idea: la política de nubes</h2>
+<dl><dt>A quién</dt><dd>Quien duda por miedo a que esté nublado: que reserve sabiendo que no pierde el dinero.</dd><dt>Cuándo</dt><dd>Semana del lanzamiento</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/preguntas-frecuentes.html">…/preguntas-frecuentes.html</a></dd><dt>Cómo se mide</dt><dd>Reservas desde el vídeo y menos mensajes sobre nubes (hoy el 26 %)</dd></dl>
+<p class="orig"><a href="img/publicacion-2-nubes.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">Instagram Reels</p><div class="phone"><div class="screen dark"><div class="sb sb-d"><span>21:10</span><span class="sb-r"><i></i><i></i><i></i></span></div><div class="reel fit"><img src="img/publicacion-2-nubes.jpg" alt="">
+<div class="reel-top"><b>Reels</b><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></div>
+<div class="reel-side"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div>
+<div class="reel-bot"><p class="who"><span class="av"><svg viewBox="0 0 20 20"><path d="M10 1l1.8 7.2L19 10l-7.2 1.8L10 19l-1.8-7.2L1 10l7.2-1.8z"/></svg></span><b>estrellasdelaserena</b><span>Patrocinado</span></p><p class="cap">¿Y si está nublado? Otra noche o tu dinero ☁️</p><a class="cta-bar" href="#">Más información<span>›</span></a></div></div></div><span class="notch"></span></div></div></section><section class="panel" id="p-L3" data-id="L3" hidden>
+<div class="info"><p class="eye">Lanzamiento · publicación 3</p><h2>Atraer a un grupo: noches de grupo entre semana</h2>
+<dl><dt>A quién</dt><dd>Empresas, colegios y asociaciones de la zona: que pidan presupuesto.</dd><dt>Cuándo</dt><dd>Semana del lanzamiento</dd><dt>Lleva a</dt><dd><a href="https://evagr11.github.io/estrellas-de-la-serena/grupos-y-empresas.html">…/grupos-y-empresas.html</a></dd><dt>Cómo se mide</dt><dd>Presupuestos de grupo y salidas entre semana en el trimestre</dd></dl>
+<p class="orig"><a href="img/publicacion-3-grupos.jpg">Ver la pieza original</a></p></div>
+<div class="stage"><p class="net">Facebook · feed</p><div class="phone"><div class="screen"><div class="sb"><span>21:10</span><span class="sb-r"><i></i><i></i><i></i></span></div><div class="app-h fb"><b>Inicio</b><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div class="feed grey">
+<div class="card"><p class="ph"><span class="av"><svg viewBox="0 0 20 20"><path d="M10 1l1.8 7.2L19 10l-7.2 1.8L10 19l-1.8-7.2L1 10l7.2-1.8z"/></svg></span><span><b>Estrellas de La Serena</b><small>Publicidad</small></span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></p>
+<p class="ftxt">Una noche de estrellas para tu grupo, entre semana: unos cenan mientras otros observan.</p><img class="r45" src="img/publicacion-3-grupos.jpg" alt="">
+<div class="linkbar"><span><small>EVAGR11.GITHUB.IO</small><b>Grupos y empresas</b></span><a href="#">Pedir presupuesto</a></div>
+<p class="fbacts"><span>Me gusta</span><span>Comentar</span><span>Compartir</span></p></div><div class="skel"></div></div></div><span class="notch"></span></div></div></section></main>
+<footer><p><b>Página oculta del caso práctico</b> (no aparece en Google ni en el menú de la web). Simula cómo se vería cada pieza de la campaña de publicidad en su sitio real. Las pantallas de las redes son genéricas, hechas por nosotros: no son capturas ni logotipos de ninguna red. No hay «me gusta» ni comentarios porque serían cifras inventadas. Estrellas de La Serena es un negocio ficticio de clase (2.º DAM, IES Donoso Cortés).</p>
+<p>Fuentes de los datos: ficha 4 del caso práctico; <a href="https://www.unav.edu/web/digital-news-report/entradas/-/blogs/de-facebook-a-instagram-y-tiktok-una-decada-de-uso-informativo-de-redes-sociales">Digital News Report España 2026</a>; <a href="https://yougov.com/es-es/articulos/54248-el-viajero-espanol-y-las-actividades-turisticas-online-como-cambia-el-comportamiento-segun-la-edad">YouGov 2026</a>; <a href="https://www.uhu.es/publicaciones/ojs/index.php/et/article/download/8287/7540?inline=1">Solano-Sánchez et al. 2024</a>; <a href="https://www.juntaex.es/w/el-observatorio-astronomico-de-el-anillo-consolida-a-extremadura-como-destino-de-turismo-cientifico">Junta de Extremadura</a>.</p>
+<p><a href="../">Ir a la web</a> · <a href="../version-0/">Versión 0</a> · <a href="../defensa/">Versión comentada</a></p></footer>
+<script>
+(() => {
+  const ids = [...document.querySelectorAll('.panel')].map(p => p.dataset.id);
+  const show = () => {
+    const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0];
+    document.querySelectorAll('.panel').forEach(p => p.hidden = p.dataset.id !== id);
+    document.querySelectorAll('nav a').forEach(a => { if (a.dataset.id === id) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); } else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('hashchange', () => { show(); scrollTo({ top: 0 }); });
+  document.querySelectorAll('.screen a[href="#"], .browser a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  show();
+})();
+</script>
+</body></html>
