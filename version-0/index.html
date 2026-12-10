@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://evagr11.github.io/estrellas-de-la-serena/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estrellas de La Serena</title>
+<meta name="description" content="Observación de estrellas guiada en La Serena (Badajoz): grupos de 15 personas como máximo, calendario lunar y cambio de fecha o devolución si hay nubes. Reserva online en español e inglés.">
+<meta property="og:title" content="Estrellas de La Serena · Observación de estrellas en Extremadura">
+<meta property="og:description" content="Noches guiadas por una astrónoma en uno de los cielos más oscuros de Extremadura. Si hay nubes, no salimos.">
+<meta name="theme-color" content="#0d1433">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, hushed: a night out in the countryside, calm and trustworthy
+   IDEA   a planisphere / star chart laid over the flat horizon of La Serena
+   PICTURE the treeless plain at night: Milky Way, sierra with the castle, holm oaks, a small group at a telescope
+   COLOUR night indigo ground (both themes), starlight cream text, dusk coral accent, grass ochre support
+   TYPE   Instrument Serif display + Figtree text
+   LAYOUT scene full-bleed with the title in the quiet sky; below, bands for experiences, calendar+booking, clouds, groups, getting there, FAQ */
+:root{color-scheme:dark;--bg:#0d1433;--bg2:#131d45;--line:#2a3672;--ink:#f4eedc;--mute:#b9bedb;--coral:#ff8f70;--coral2:#ffb39e;--ochre:#d9c27a;--ok:#9fe0b8;--off:#5e6796}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+html[data-lang=es] .en,html[data-lang=en] .es{display:none!important}
+a{color:var(--coral2)}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:26px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--bg2)}
+.lead{font-size:18px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--coral);color:#1b1030;font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--coral2)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:"Instrument Serif",serif;font-size:24px;line-height:1}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;font-size:15px}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mute);font:600 14px Figtree;min-width:44px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){.links{display:none}.lang{margin-left:auto}}
+@media(max-width:520px){.nav>.btn{display:none}.brand{font-size:20px}.brand svg{width:28px;height:28px}}
+/* hero */
+.hero{position:relative;min-height:min(88svh,760px);display:grid;align-items:start}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;padding:clamp(48px,9vh,110px) max(5vw,16px) 0;max-width:1280px;margin:0 auto;width:100%}
+.hero .txt>div{max-width:620px}
+.hero p{font-size:19px;color:var(--ink)}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--mute);font-size:15px}
+.facts b{color:var(--ink);font-weight:600}
+/* experiences */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg);display:flex;flex-direction:column}
+.card .price{font-family:"Instrument Serif",serif;font-size:44px;line-height:1;white-space:nowrap}
+.card .price small{font:500 15px Figtree;color:var(--mute)}
+.card ul{padding-left:18px;color:var(--mute);margin:8px 0 16px}
+.card .btn{margin-top:auto}
+.tag{align-self:flex-start;display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:#2a3672;color:var(--ink);margin-bottom:10px}
+/* calendar + booking */
+.book{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg)}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhead h3{margin:0;text-transform:capitalize}
+.calhead button{min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.calhead button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dow{font-size:13px;color:var(--mute);text-align:center}
+.day{aspect-ratio:1/1.08;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font:600 15px Figtree;padding:0}
+.day svg{width:16px;height:16px}
+.day.best{border-color:var(--ochre)}
+.day.full,.day.past{background:transparent;color:var(--off);cursor:not-allowed;border-style:dashed}
+.day.sel{background:var(--coral);color:#1b1030;border-color:var(--coral)}
+.day.blank{visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1.5px solid var(--line)}
+form label{display:block;font-size:15px;margin:12px 0 4px;color:var(--mute)}
+input,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Figtree;padding:0 12px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px;color:var(--mute)}
+.check input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--coral)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.sum b{font-family:"Instrument Serif",serif;font-size:34px;font-weight:400;white-space:nowrap}
+.err{color:var(--coral2);font-size:15px;min-height:1.4em;margin:6px 0 0}
+.ok{border:1.5px solid var(--ok);border-radius:18px;padding:20px;background:#13284a}
+.ok h3{color:var(--ok)}
+.ok dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 12px}
+.ok dt{color:var(--mute)}
+.ok dd{margin:0}
+/* clouds */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border-left:2px solid var(--coral);padding:4px 0 4px 18px}
+.step strong{display:block;font-family:"Instrument Serif",serif;font-size:26px;font-weight:400;line-height:1.1;margin-bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.turns{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:15px}
+.turns div{padding:10px 12px;border-radius:10px;background:var(--bg)}
+.turns .h{background:none;color:var(--mute);padding:4px 12px}
+.turns .a{background:#2a3672}.turns .b{background:#4a3a5c}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#101a40}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:32px;list-style-position:outside}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:800px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:13px;color:var(--off)}
+.tw{animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tw{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:9999;background:#c9a45c;color:#1c1406;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;text-align:center">Versión 0 (27 nov. 2026): la primera web que hizo la IA con un prompt rápido, guardada para compararla con la final. <a href="../" style="color:#1c1406">Ver la web final</a></div>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="#inicio" aria-label="Estrellas de La Serena, inicio">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#f4eedc" stroke-width="1.5"/><path d="M3 25h34" stroke="#d9c27a" stroke-width="1.5"/><path d="M20 7l1.6 4.4L26 13l-4.4 1.6L20 19l-1.6-4.4L14 13l4.4-1.6z" fill="#ff8f70"/><circle cx="11" cy="9" r="1" fill="#f4eedc"/><circle cx="29" cy="20" r="1" fill="#f4eedc"/></svg>
+      Estrellas de La Serena
+    </a>
+    <div class="links">
+      <a href="#experiencias"><span class="es">Experiencias</span><span class="en">Experiences</span></a>
+      <a href="#reservar"><span class="es">Calendario</span><span class="en">Calendar</span></a>
+      <a href="#nubes"><span class="es">Si hay nubes</span><span class="en">If it's cloudy</span></a>
+      <a href="#grupos"><span class="es">Grupos y empresas</span><span class="en">Groups</span></a>
+      <a href="#llegar"><span class="es">Cómo llegar</span><span class="en">Getting there</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="es" aria-pressed="true">ES</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn" href="#reservar"><span class="es">Reservar</span><span class="en">Book</span></a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <svg class="scene" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b22"/><stop offset=".62" stop-color="#18215a"/><stop offset=".86" stop-color="#6b3f6a"/><stop offset="1" stop-color="#c86f6a"/></linearGradient>
+      <radialGradient id="mw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9e3ff" stop-opacity=".34"/><stop offset=".5" stop-color="#a9a6e8" stop-opacity=".12"/><stop offset="1" stop-color="#a9a6e8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2350"/><stop offset="1" stop-color="#1c1a3e"/></linearGradient>
+      <linearGradient id="plain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16163a"/><stop offset="1" stop-color="#0b0d26"/></linearGradient>
+      <circle id="st" r="1.2" fill="#fff8e6"/>
+      <g id="oak"><ellipse cx="0" cy="-34" rx="34" ry="20" fill="#0a0b22"/><ellipse cx="-14" cy="-44" rx="18" ry="13" fill="#0a0b22"/><ellipse cx="14" cy="-46" rx="20" ry="13" fill="#0a0b22"/><rect x="-3" y="-20" width="6" height="20" fill="#0a0b22"/></g>
+    </defs>
+    <rect width="1440" height="760" fill="url(#sky)"/>
+    <ellipse cx="980" cy="260" rx="620" ry="120" transform="rotate(-24 980 260)" fill="url(#mw)"/>
+    <ellipse cx="1000" cy="250" rx="420" ry="44" transform="rotate(-24 1000 250)" fill="#ffffff" opacity=".06"/>
+    <g id="stars"></g>
+    <path d="M0 560 C120 548 210 520 300 528 C380 535 430 512 520 505 C600 498 640 470 700 474 C760 478 800 520 880 530 C980 542 1100 536 1200 520 C1300 505 1380 515 1440 522 L1440 760 L0 760Z" fill="url(#far)"/>
+    <path d="M664 476 l0 -22 l8 0 l0 -8 l6 0 l0 8 l10 0 l0 -14 l6 0 l0 14 l10 0 l0 -8 l6 0 l0 8 l8 0 l0 22z" fill="#211c45"/>
+    <path d="M0 600 C260 590 520 585 760 588 C1000 591 1220 596 1440 590 L1440 760 L0 760Z" fill="url(#plain)"/>
+    <path d="M0 600 C260 590 520 585 760 588 C1000 591 1220 596 1440 590" fill="none" stroke="#e98b78" stroke-opacity=".35" stroke-width="2"/>
+    <use href="#oak" x="160" y="616" transform="scale(1)"/>
+    <use href="#oak" x="1180" y="606"/>
+    <use href="#oak" x="1320" y="620" transform="translate(1320 620) scale(1.4) translate(-1320 -620)"/>
+    <use href="#oak" x="420" y="604" transform="translate(420 604) scale(.7) translate(-420 -604)"/>
+    <g fill="#08091c">
+      <path d="M1000 640 l-26 -70 l6 -2 l26 70z"/>
+      <rect x="958" y="548" width="58" height="16" rx="6" transform="rotate(-34 987 556)"/>
+      <path d="M1003 640 l18 -62 l6 2 l-18 62z"/>
+      <circle cx="1062" cy="580" r="9"/><path d="M1050 640 c0 -30 4 -48 12 -50 c8 2 12 20 12 50z"/>
+      <circle cx="1096" cy="588" r="8"/><path d="M1086 640 c0 -26 3 -40 10 -42 c7 2 10 16 10 42z"/>
+      <circle cx="936" cy="586" r="8"/><path d="M926 640 c0 -26 3 -40 10 -42 c7 2 10 16 10 42z"/>
+    </g>
+    <path d="M987 556 L1220 250" stroke="#ff8f70" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 6"/>
+  </svg>
+  <div class="txt"><div>
+    <h1><span class="es">Noches de cielo oscuro en La Serena</span><span class="en">Dark-sky nights in La Serena, Spain</span></h1>
+    <p class="es">Observación de estrellas guiada por Elena, astrónoma, en grupos de 15 personas como máximo. Solo salimos en noches sin luna llena, y si hay nubes cambias de fecha o te devolvemos el dinero.</p>
+    <p class="en">Guided stargazing with Elena, an astronomy guide, in groups of no more than 15. We only go out on nights without a full moon, and if it's cloudy you change the date or get your money back.</p>
+    <div class="row">
+      <a class="btn" href="#reservar"><span class="es">Ver noches disponibles</span><span class="en">See available nights</span></a>
+      <a class="btn ghost" href="#nubes"><span class="es">¿Y si hay nubes?</span><span class="en">What if it's cloudy?</span></a>
+    </div>
+    <div class="facts">
+      <span><b>15</b> <span class="es">personas máx. por noche</span><span class="en">people max per night</span></span>
+      <span><b>ES · EN</b> <span class="es">reserva y guía</span><span class="en">booking and guide</span></span>
+      <span><b>4,9</b> <span class="es">de 5 en las salidas con cena</span><span class="en">out of 5 for dinner nights</span></span>
+    </div>
+  </div></div>
+</section>
+
+<section class="band" id="experiencias">
+  <div class="wrap">
+    <h2><span class="es">Tres maneras de mirar arriba</span><span class="en">Three ways to look up</span></h2>
+    <p class="lead es">Todas salen al anochecer desde el mismo punto de encuentro. La hora exacta depende de la puesta de sol y te la confirmamos al reservar.</p>
+    <p class="lead en">All of them start at nightfall from the same meeting point. The exact time depends on sunset and we confirm it when you book.</p>
+    <div class="grid3">
+      <article class="card">
+        <span class="tag"><span class="es">La más reservada</span><span class="en">Most booked</span></span>
+        <h3><span class="es">Observación de estrellas</span><span class="en">Stargazing</span></h3>
+        <div class="price">35 € <small><span class="es">por persona</span><span class="en">per person</span></small></div>
+        <ul class="es"><li>Constelaciones a simple vista y con telescopio</li><li>Explicación en español o inglés</li><li>Grupo de 15 personas como máximo</li></ul>
+        <ul class="en"><li>Constellations with the naked eye and telescope</li><li>Explained in Spanish or English</li><li>15 people max</li></ul>
+        <a class="btn ghost" href="#reservar" data-pick="obs"><span class="es">Elegir fecha</span><span class="en">Choose a date</span></a>
+      </article>
+      <article class="card">
+        <span class="tag"><span class="es">Para caminar</span><span class="en">On foot</span></span>
+        <h3><span class="es">Ruta nocturna</span><span class="en">Night walk</span></h3>
+        <div class="price">25 € <small><span class="es">por persona</span><span class="en">per person</span></small></div>
+        <ul class="es"><li>Paseo por la llanura con paradas para mirar el cielo</li><li>Sin telescopio: aprendes a orientarte tú</li><li>Buena opción para familias</li></ul>
+        <ul class="en"><li>A walk across the plain with stops to look at the sky</li><li>No telescope: learn to find your way yourself</li><li>A good choice for families</li></ul>
+        <a class="btn ghost" href="#reservar" data-pick="ruta"><span class="es">Elegir fecha</span><span class="en">Choose a date</span></a>
+      </article>
+      <article class="card">
+        <span class="tag"><span class="es">4,9 de 5</span><span class="en">Rated 4.9/5</span></span>
+        <h3><span class="es">Observación con cena en el campo</span><span class="en">Stargazing with dinner</span></h3>
+        <div class="price">60 € <small><span class="es">por persona</span><span class="en">per person</span></small></div>
+        <ul class="es"><li>Cena con productos de la zona, preparada por Miguel</li><li>Después, la observación completa</li><li>La favorita de parejas y empresas</li></ul>
+        <ul class="en"><li>Dinner with local produce, organised by Miguel</li><li>Then the full stargazing session</li><li>A favourite with couples and companies</li></ul>
+        <a class="btn ghost" href="#reservar" data-pick="cena"><span class="es">Elegir fecha</span><span class="en">Choose a date</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="reservar">
+  <div class="wrap">
+    <h2><span class="es">Elige tu noche</span><span class="en">Pick your night</span></h2>
+    <p class="lead es">El calendario sigue a la luna. Las noches con luna llena no salimos porque apenas se ven estrellas. Las marcadas en dorado son las de cielo más oscuro, y entre semana hay más sitio.</p>
+    <p class="lead en">The calendar follows the moon. We don't go out around the full moon because you can barely see the stars. Nights outlined in gold have the darkest sky, and weeknights have more room.</p>
+    <div class="book">
+      <div class="panel">
+        <div class="calhead">
+          <button type="button" id="prev" aria-label="Mes anterior / Previous month">‹</button>
+          <h3 id="month"></h3>
+          <button type="button" id="next" aria-label="Mes siguiente / Next month">›</button>
+        </div>
+        <div class="cal" id="cal" role="grid" aria-label="Calendario de salidas"></div>
+        <div class="legend">
+          <span><i style="border-color:var(--ochre)"></i><span class="es">Cielo más oscuro</span><span class="en">Darkest sky</span></span>
+          <span><i style="border-style:dashed"></i><span class="es">Luna llena: sin salidas</span><span class="en">Full moon: no trips</span></span>
+          <span><i style="background:var(--coral);border-color:var(--coral)"></i><span class="es">Tu noche</span><span class="en">Your night</span></span>
+        </div>
+      </div>
+      <div class="panel" id="bookpanel">
+        <form id="form" novalidate>
+          <label for="exp"><span class="es">Experiencia</span><span class="en">Experience</span></label>
+          <select id="exp"></select>
+          <label for="date"><span class="es">Noche elegida</span><span class="en">Chosen night</span></label>
+          <input id="date" readonly placeholder="Elige un día en el calendario">
+          <label for="ppl"><span class="es">Personas (de 1 a 15)</span><span class="en">People (1 to 15)</span></label>
+          <input id="ppl" type="number" min="1" max="15" value="2" inputmode="numeric">
+          <label for="lng"><span class="es">Idioma de la salida</span><span class="en">Language of the tour</span></label>
+          <select id="lng"><option value="es">Español</option><option value="en">English</option></select>
+          <label for="nom"><span class="es">Nombre</span><span class="en">Name</span></label>
+          <input id="nom" autocomplete="name">
+          <label for="mail"><span class="es">Correo electrónico</span><span class="en">Email</span></label>
+          <input id="mail" type="email" autocomplete="email">
+          <div class="check"><input type="checkbox" id="priv"><label for="priv" style="margin:0"><span class="es">He leído el <a href="#privacidad">aviso de privacidad</a>. Solo usamos tu nombre y correo para esta reserva.</span><span class="en">I have read the <a href="#privacidad">privacy notice</a>. We only use your name and email for this booking.</span></label></div>
+          <div class="sum"><span><span class="es">Total (pago simulado)</span><span class="en">Total (simulated payment)</span></span><b id="total">70 €</b></div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn" type="submit" style="width:100%"><span class="es">Reservar sin registrarme</span><span class="en">Book without signing up</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="nubes">
+  <div class="wrap">
+    <h2><span class="es">Si hay nubes, no salimos</span><span class="en">If it's cloudy, we don't go</span></h2>
+    <p class="lead es">Preferimos cancelar a enseñarte un cielo tapado. Así funciona:</p>
+    <p class="lead en">We'd rather cancel than show you a cloudy sky. This is how it works:</p>
+    <div class="steps">
+      <div class="step"><strong><span class="es">A las 12:00 del día de la salida</span><span class="en">At 12:00 on the day</span></strong><span class="es">Elena revisa la previsión de nubes para la noche.</span><span class="en">Elena checks the cloud forecast for the night.</span></div>
+      <div class="step"><strong><span class="es">Si se anulan, te escribimos</span><span class="en">If it's off, we email you</span></strong><span class="es">Recibes un correo antes de las 14:00, a tiempo de cambiar tus planes.</span><span class="en">You get an email before 14:00, in time to change your plans.</span></div>
+      <div class="step"><strong><span class="es">Tú eliges</span><span class="en">You choose</span></strong><span class="es">Otra noche sin pagar nada más, o la devolución del 100 % del importe.</span><span class="en">Another night at no extra cost, or a 100% refund.</span></div>
+    </div>
+    <p class="note" style="margin-top:20px"><span class="es">En La Serena se anula por nubes más o menos una de cada seis noches programadas.</span><span class="en">In La Serena about one in six scheduled nights is called off because of clouds.</span></p>
+  </div>
+</section>
+
+<section class="band alt" id="grupos">
+  <div class="wrap two">
+    <div>
+      <h2><span class="es">Grupos y empresas</span><span class="en">Groups and companies</span></h2>
+      <p class="es">Para que todo el mundo mire por el telescopio con calma, nunca somos más de 15 bajo el cielo a la vez. Si venís entre 16 y 30, os dividimos en dos turnos: mientras un grupo cena, el otro observa, y luego cambiáis.</p>
+      <p class="en">So everyone gets a proper look through the telescope, there are never more than 15 of us under the sky at once. If you're 16 to 30 people, we split you into two turns: one group has dinner while the other stargazes, then you swap.</p>
+      <p class="es">Funciona para comidas de empresa, cumpleaños y grupos de amigos. Cuéntanos cuántos sois y qué noche os viene bien y te respondemos con un presupuesto.</p>
+      <p class="en">It works for company outings, birthdays and groups of friends. Tell us how many you are and which night suits you, and we'll reply with a quote.</p>
+      <a class="btn" href="#contacto"><span class="es">Pedir presupuesto para grupo</span><span class="en">Ask for a group quote</span></a>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:22px"><span class="es">Ejemplo: grupo de 24 personas</span><span class="en">Example: group of 24</span></h3>
+      <div class="turns">
+        <div class="h"></div><div class="h"><span class="es">Turno A (12)</span><span class="en">Turn A (12)</span></div><div class="h"><span class="es">Turno B (12)</span><span class="en">Turn B (12)</span></div>
+        <div class="h"><span class="es">1.ª parte</span><span class="en">Part 1</span></div><div class="a"><span class="es">Observación</span><span class="en">Stargazing</span></div><div class="b"><span class="es">Cena</span><span class="en">Dinner</span></div>
+        <div class="h"><span class="es">2.ª parte</span><span class="en">Part 2</span></div><div class="b"><span class="es">Cena</span><span class="en">Dinner</span></div><div class="a"><span class="es">Observación</span><span class="en">Stargazing</span></div>
+      </div>
+      <p class="note" style="margin:12px 0 0"><span class="es">Las noches de grupo también siguen el calendario lunar.</span><span class="en">Group nights follow the moon calendar too.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="llegar">
+  <div class="wrap two">
+    <div>
+      <h2><span class="es">Dónde nos vemos</span><span class="en">Where we meet</span></h2>
+      <p class="es">Quedamos siempre en el mismo sitio y te mandamos la ubicación en el correo de confirmación. Llega 20 minutos antes: hay que dejar el coche y acostumbrar la vista a la oscuridad.</p>
+      <p class="en">We always meet at the same spot and send you the location in your confirmation email. Arrive 20 minutes early to park and let your eyes get used to the dark.</p>
+      <p><b><span class="es">Punto de encuentro:</span><span class="en">Meeting point:</span></b> <span class="es">aparcamiento al pie del castillo de Benquerencia de la Serena (Badajoz).</span><span class="en">car park below the castle of Benquerencia de la Serena (Badajoz).</span><br><a href="https://www.google.com/maps/search/?api=1&query=Castillo+de+Benquerencia+de+la+Serena"><span class="es">Abrir en Google Maps</span><span class="en">Open in Google Maps</span></a></p>
+      <p class="es"><b>Qué traer:</b> ropa de abrigo (por la noche refresca incluso en verano), calzado cómodo y una linterna con luz roja si tienes.</p>
+      <p class="en"><b>What to bring:</b> warm clothes (it gets cool at night even in summer), comfortable shoes and a red-light torch if you have one.</p>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 520 340" aria-label="Croquis del punto de encuentro" role="img">
+        <rect width="520" height="340" fill="#101a40"/>
+        <path d="M0 250 C120 230 240 260 360 236 C430 222 480 230 520 226" stroke="#2a3672" stroke-width="18" fill="none"/>
+        <path d="M60 340 C120 260 220 200 300 170" stroke="#d9c27a" stroke-width="5" fill="none" stroke-dasharray="10 8"/>
+        <path d="M250 120 l40 -50 l40 50z" fill="#2b2350"/>
+        <path d="M276 86 h28 v-14 h-6 v6 h-6 v-6 h-4 v6 h-6 v-6 h-6z" fill="#f4eedc"/>
+        <circle cx="300" cy="170" r="14" fill="#ff8f70"/><circle cx="300" cy="170" r="5" fill="#0d1433"/>
+        <text x="322" y="176" fill="#f4eedc" font-family="Figtree" font-size="16">P</text>
+        <text x="40" y="320" fill="#b9bedb" font-family="Figtree" font-size="14">Benquerencia de la Serena</text>
+        <text x="380" y="216" fill="#b9bedb" font-family="Figtree" font-size="14">Castuera →</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="wrap two">
+    <div>
+      <h2><span class="es">Lo que más nos preguntáis</span><span class="en">What people ask most</span></h2>
+      <p class="lead es">Ordenado según los mensajes que recibimos.</p>
+      <p class="lead en">In order of the messages we get.</p>
+    </div>
+    <div>
+      <details open><summary><span class="es">¿Qué pasa si está nublado?</span><span class="en">What happens if it's cloudy?</span></summary><p class="es">Te avisamos ese mismo día antes de las 14:00 y eliges otra fecha o la devolución completa. <a href="#nubes">Ver cómo funciona</a>.</p><p class="en">We let you know that day before 14:00 and you choose another date or a full refund. <a href="#nubes">See how it works</a>.</p></details>
+      <details><summary><span class="es">¿Hacéis salidas para grupos y empresas?</span><span class="en">Do you do groups and companies?</span></summary><p class="es">Sí. Hasta 15 personas en una salida; de 16 a 30, en dos turnos con cena. <a href="#grupos">Pide presupuesto</a>.</p><p class="en">Yes. Up to 15 people in one session; 16 to 30 in two turns with dinner. <a href="#grupos">Ask for a quote</a>.</p></details>
+      <details><summary><span class="es">¿Cómo llego?</span><span class="en">How do I get there?</span></summary><p class="es">En coche hasta el aparcamiento del castillo de Benquerencia de la Serena. La ubicación va en tu correo de confirmación.</p><p class="en">By car to the castle car park in Benquerencia de la Serena. The location is in your confirmation email.</p></details>
+      <details><summary><span class="es">¿Pueden venir niños?</span><span class="en">Can children come?</span></summary><p class="es">Sí, siempre con un adulto. La ruta nocturna es la que mejor se les da porque caminan y no tienen que esperar turno en el telescopio.</p><p class="en">Yes, always with an adult. The night walk suits them best: they keep moving and don't wait for a turn at the telescope.</p></details>
+      <details><summary><span class="es">¿Se hace en inglés?</span><span class="en">Is it in English?</span></summary><p class="es">Sí. Al reservar eliges el idioma de la salida y Elena la hace en español o en inglés.</p><p class="en">Yes. Choose the language when you book and Elena guides in Spanish or English.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="contacto">
+  <div class="wrap cols">
+    <div>
+      <a class="brand" href="#inicio" style="margin-bottom:10px">Estrellas de La Serena</a>
+      <p><span class="es">Experiencias de astroturismo en la comarca de La Serena, Badajoz. Elena (guía) y Miguel (cenas).</span><span class="en">Astrotourism in La Serena, Badajoz, Spain. Elena (guide) and Miguel (dinners).</span></p>
+    </div>
+    <div>
+      <p><b><span class="es">Contacto</span><span class="en">Contact</span></b><br>hola@estrellasdelaserena.es<br>+34 600 000 000</p>
+      <p class="note"><span class="es">Correo y teléfono de ejemplo para este proyecto de clase.</span><span class="en">Sample email and phone for this class project.</span></p>
+    </div>
+    <div id="privacidad">
+      <details><summary><span class="es">Aviso de privacidad</span><span class="en">Privacy notice</span></summary>
+        <p class="es">Responsable: Estrellas de La Serena. Datos que pedimos: nombre y correo. Para qué: gestionar tu reserva y avisarte si se anula por nubes. No los cedemos a nadie y los borramos al terminar la temporada. Puedes pedir verlos o borrarlos escribiendo a hola@estrellasdelaserena.es.</p>
+        <p class="en">Controller: Estrellas de La Serena. Data we ask for: name and email. Purpose: managing your booking and telling you if it's cancelled because of clouds. We don't share it and we delete it at the end of the season. Ask to see or delete it at hola@estrellasdelaserena.es.</p>
+      </details>
+      <p class="note"><span class="es">Web de un caso práctico de clase: las reservas y el pago son simulados.</span><span class="en">Class case-study website: bookings and payment are simulated.</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const EXP={obs:{es:'Observación de estrellas',en:'Stargazing',p:35},ruta:{es:'Ruta nocturna',en:'Night walk',p:25},cena:{es:'Observación con cena en el campo',en:'Stargazing with dinner',p:60}};
+  const T={
+    es:{months:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],dow:['L','M','X','J','V','S','D'],pick:'Elige un día en el calendario',full:'Luna llena: no hay salida',e1:'Elige una noche en el calendario.',e2:'Somos 15 como máximo por salida. Para más, mira Grupos y empresas.',e3:'Escribe tu nombre.',e4:'Revisa el correo: lo necesitamos para mandarte la confirmación.',e5:'Marca que has leído el aviso de privacidad.',done:'¡Reserva hecha!',code:'Código',exp:'Experiencia',night:'Noche',ppl:'Personas',tot:'Total',meet:'Punto de encuentro',meetv:'Aparcamiento del castillo de Benquerencia de la Serena, 20 min antes de la puesta de sol',cloud:'Si hay nubes te escribimos ese día antes de las 14:00 para cambiar de fecha o devolverte el dinero.',again:'Hacer otra reserva',best:'cielo más oscuro'},
+    en:{months:['January','February','March','April','May','June','July','August','September','October','November','December'],dow:['M','T','W','T','F','S','S'],pick:'Pick a day on the calendar',full:'Full moon: no trip',e1:'Pick a night on the calendar.',e2:'15 people max per session. For more, see Groups.',e3:'Please write your name.',e4:'Check your email address: we need it to send the confirmation.',e5:'Please confirm you have read the privacy notice.',done:'You are booked!',code:'Code',exp:'Experience',night:'Night',ppl:'People',tot:'Total',meet:'Meeting point',meetv:'Car park below the castle of Benquerencia de la Serena, 20 min before sunset',cloud:'If it is cloudy we email you that day before 14:00 to change the date or refund you.',again:'Make another booking',best:'darkest sky'}
+  };
+  const $=id=>document.getElementById(id);
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  let lang=store.get('esl-lang')||'es';
+  const today=new Date();today.setHours(0,0,0,0);
+  let view=new Date(today.getFullYear(),today.getMonth(),1);
+  let sel=null;
+  const maxView=new Date(today.getFullYear(),today.getMonth()+6,1);
+  // Moon age in days (reference new moon 6 Jan 2000 18:14 UTC, synodic month 29.530588853 days)
+  const SYN=29.530588853,REF=Date.UTC(2000,0,6,18,14);
+  const age=d=>{const t=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),22);let a=((t-REF)/864e5)%SYN;return a<0?a+SYN:a};
+  const isFull=d=>Math.abs(age(d)-14.77)<=2.2;
+  const isBest=d=>{const a=age(d);return a<=4||a>=SYN-4};
+  const moonIcon=a=>{const f=a/SYN,lit=Math.cos(2*Math.PI*f);const r=7,rx=Math.abs(lit)*r;const wax=f<.5;
+    const sweep=lit>0?(wax?0:1):(wax?1:0);
+    return `<svg viewBox="-8 -8 16 16" aria-hidden="true"><circle r="7" fill="#2a3672"/><path d="M0 -7 A7 7 0 0 ${wax?1:0} 0 7 A${rx} 7 0 0 ${sweep} 0 -7Z" fill="#f4eedc"/></svg>`};
+  const fmt=d=>d.toLocaleDateString(lang==='es'?'es-ES':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  function drawCal(){
+    const t=T[lang];
+    $('month').textContent=t.months[view.getMonth()]+' '+view.getFullYear();
+    $('prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+    $('next').disabled=view>=maxView;
+    const first=(new Date(view.getFullYear(),view.getMonth(),1).getDay()+6)%7;
+    const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    let h=t.dow.map(x=>`<div class="dow">${x}</div>`).join('');
+    for(let i=0;i<first;i++)h+='<div class="day blank"></div>';
+    for(let i=1;i<=n;i++){
+      const d=new Date(view.getFullYear(),view.getMonth(),i);
+      const past=d<today,full=isFull(d),best=!full&&isBest(d);
+      const cls=['day',past?'past':'',full?'full':'',best?'best':'',sel&&+sel===+d?'sel':''].join(' ');
+      const lab=fmt(d)+(full?' · '+t.full:best?' · '+t.best:'');
+      h+=`<button type="button" class="${cls}" data-d="${+d}" aria-label="${lab}" title="${lab}" ${past||full?'disabled':''}>${i}${moonIcon(age(d))}</button>`;
+    }
+    $('cal').innerHTML=h;
+  }
+  function fillExp(){
+    const v=$('exp').value||'obs';
+    $('exp').innerHTML=Object.entries(EXP).map(([k,e])=>`<option value="${k}">${e[lang]} · ${e.p} €</option>`).join('');
+    $('exp').value=v;
+  }
+  function total(){const n=Math.max(0,Math.min(15,parseInt($('ppl').value)||0));$('total').textContent=(n*EXP[$('exp').value].p)+' €'}
+  function setLang(l){
+    lang=l;store.set('esl-lang',l);
+    document.documentElement.lang=l;document.documentElement.dataset.lang=l;
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+    $('date').placeholder=T[l].pick;if(sel)$('date').value=fmt(sel);
+    $('lng').value=l;fillExp();drawCal();total();
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.set)));
+  $('prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()});
+  $('next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()});
+  $('cal').addEventListener('click',e=>{const b=e.target.closest('button.day');if(!b||b.disabled)return;sel=new Date(+b.dataset.d);$('date').value=fmt(sel);$('err').textContent='';drawCal()});
+  document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$('exp').value=a.dataset.pick;total()}));
+  $('exp').addEventListener('change',total);$('ppl').addEventListener('input',total);
+  function bindForm(){
+    $('form').addEventListener('submit',e=>{
+      e.preventDefault();const t=T[lang];const n=parseInt($('ppl').value)||0;
+      const err=!sel?t.e1:(n<1||n>15)?t.e2:!$('nom').value.trim()?t.e3:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('mail').value)?t.e4:!$('priv').checked?t.e5:'';
+      $('err').textContent=err;if(err)return;
+      const code='ESL-'+Math.random().toString(36).slice(2,7).toUpperCase();
+      const ex=EXP[$('exp').value];
+      const rows=[[t.code,code],[t.exp,ex[lang]],[t.night,fmt(sel)],[t.ppl,n],[t.tot,n*ex.p+' €'],[t.meet,t.meetv]];
+      const box=document.createElement('div');box.className='ok';
+      box.innerHTML=`<h3></h3><dl>${rows.map(()=>'<dt></dt><dd></dd>').join('')}</dl><p></p><button type="button" class="btn ghost"></button>`;
+      box.querySelector('h3').textContent=t.done;
+      const dts=box.querySelectorAll('dt'),dds=box.querySelectorAll('dd');
+      rows.forEach((r,i)=>{dts[i].textContent=r[0];dds[i].textContent=r[1]});
+      box.querySelector('p').textContent=t.cloud;
+      const again=box.querySelector('button');again.textContent=t.again;
+      store.set('esl-last',JSON.stringify({code,exp:$('exp').value,date:+sel,n}));
+      const panel=$('bookpanel'),form=$('form');form.hidden=true;panel.appendChild(box);
+      again.addEventListener('click',()=>{box.remove();form.hidden=false;form.reset();sel=null;$('date').value='';drawCal();total()});
+    });
+  }
+  // background stars
+  {
+    let s=7,h='';const r=()=>(s=s*16807%2147483647)/2147483647;
+    for(let i=0;i<260;i++){const x=r()*1440,y=r()*520,k=.35+r()*1.3;h+=`<use href="#st" x="${x.toFixed(1)}" y="${y.toFixed(1)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(2)}) translate(${-x.toFixed(1)} ${-y.toFixed(1)})" opacity="${(.3+r()*.7).toFixed(2)}"${i%9===0?' class="tw"':''}/>`}
+    document.getElementById('stars').innerHTML=h;
+  }
+  bindForm();setLang(lang);
+}
+</script>
+</body>
+</html>
